@@ -1,9 +1,9 @@
 {
-  "version": "0.2.16",
-  "versionCode": 16777744,
-  "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-0.2.16-android.apk",
-  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-Windows-x64.zip",
+  "version": "0.2.17",
+  "versionCode": 16777745,
+  "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.17/CapCat-0.2.17-android.apk",
+  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.17/CapCat-Windows-x64.zip",
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
-  "releasedAt": "2026-12-12T10:15:10.026Z",
-  "notes": "Aperçus animés Transitions/Effets/Filtres partout, intensité du flou d'arrière-plan et 16 modèles de texte avec aperçu en direct."
+  "releasedAt": "2026-12-12T10:40:49.846Z",
+  "notes": "Collection de 20 modèles Pro (Glow Néon, Halo Cinéma, Aura Sakura, AMV, Glitch Cyber, Looks Cinéma), halo lumineux autour de la vidéo et sous-titres en français avec emojis automatiques."
 }
