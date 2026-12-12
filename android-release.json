@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "platform": "android",
-  "latest": "1.13.26",
+  "latest": "1.13.27",
   "minSupported": "0.0.0",
   "message": null,
-  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.13.26/Nartya-1.13.26-android.apk",
-  "sha256": "a4422dd8e73af96da87a7ce7ca4b182b29f9fba7d9c4e76e2b6156d6fc18ee9a",
-  "size": 45174887,
-  "releasedAt": "2026-12-12T07:54:35.431Z",
+  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.13.27/Nartya-1.13.27-android.apk",
+  "sha256": "8ddc01470f74847675c967d68b47e47fb376924f6f352e6dbd767689e2506913",
+  "size": 45174987,
+  "releasedAt": "2026-12-12T08:04:22.256Z",
   "changelog": []
 }
