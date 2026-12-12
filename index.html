@@ -3,29 +3,92 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Nartya — Téléchargements</title>
+  <title>Nartya &amp; CapCat — Téléchargements</title>
   <style>
     :root{color-scheme:dark}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0b14;color:#f5f4ff;font-family:system-ui,-apple-system,sans-serif;padding:24px}
-    .card{max-width:520px;width:100%;background:rgba(24,22,36,.88);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:32px;box-shadow:0 24px 64px rgba(0,0,0,.65)}
-    h1{margin:0 0 8px;font-size:28px;letter-spacing:-.02em}
-    p{margin:0 0 24px;color:#a4a1bd;line-height:1.5;font-size:14px}
-    .btns{display:grid;gap:12px}
-    a.btn{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-radius:14px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .15s ease,filter .15s ease}
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:
+        radial-gradient(65% 50% at 20% 10%,rgba(168,85,247,.18),transparent 65%),
+        radial-gradient(60% 45% at 85% 90%,rgba(255,113,62,.14),transparent 65%),
+        #09080e;
+      color:#f6f4ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:28px 18px
+    }
+    .header{text-align:center;max-width:720px;margin-bottom:28px}
+    .eyebrow{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(168,85,247,.16);border:1px solid rgba(192,132,252,.35);color:#d8b4fe;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .header h1{margin:14px 0 8px;font-size:clamp(28px,5vw,40px);letter-spacing:-.03em}
+    .header p{margin:0;color:#a6a0be;font-size:15px;line-height:1.55}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;width:100%;max-width:920px}
+    .card{
+      position:relative;overflow:hidden;
+      background:rgba(19,17,29,.92);border:1px solid rgba(255,255,255,.12);border-radius:24px;
+      padding:28px;box-shadow:0 24px 64px rgba(0,0,0,.65);display:flex;flex-direction:column;gap:18px
+    }
+    .card.capcat{border-color:rgba(192,132,252,.32);box-shadow:0 24px 70px rgba(168,85,247,.14),0 20px 50px rgba(0,0,0,.7)}
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .title{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+    .badge{padding:4px 10px;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .badge-violet{background:rgba(168,85,247,.2);color:#d8b4fe;border:1px solid rgba(192,132,252,.38)}
+    .badge-coral{background:rgba(255,113,62,.18);color:#fdba74;border:1px solid rgba(255,113,62,.35)}
+    .desc{margin:0;color:#a6a0be;line-height:1.55;font-size:14px;flex:1}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#c7c1df;font-size:11px;font-weight:600}
+    .btns{display:grid;gap:10px}
+    a.btn{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;text-decoration:none;font-weight:700;font-size:14px;transition:transform .16s ease,filter .16s ease}
     a.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-    .primary{background:linear-gradient(135deg,#ff713e,#ff4f7b);color:#fff}
-    .secondary{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff}
-    small{opacity:.8;font-weight:500;font-size:12px}
+    .btn-coral{background:linear-gradient(135deg,#ff713e,#ff4f7b);color:#fff}
+    .btn-violet{background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;box-shadow:0 8px 24px rgba(168,85,247,.32)}
+    .btn-ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff}
+    small{opacity:.82;font-weight:600;font-size:12px}
+    footer{margin-top:28px;color:#6f6a86;font-size:12px;text-align:center}
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Nartya</h1>
-    <p>Dernière version prête à installer (auto-update Android activé via GitHub Releases).</p>
-    <div class="btns">
-      <a class="btn primary" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-1.13.28-android.apk"><span>Télécharger Android (APK)</span><small>v1.13.28</small></a>
-      <a class="btn secondary" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-Windows-x64.exe"><span>Télécharger Windows (EXE)</span><small>v1.42.0</small></a>
-    </div>
+  <header class="header">
+    <span class="eyebrow">Centre de téléchargement officiel</span>
+    <h1>Nartya &amp; CapCat</h1>
+    <p>Tes applications Windows et Android, prêtes à installer, 100 % gratuites et sans publicité.</p>
+  </header>
+
+  <main class="grid">
+    <section class="card capcat">
+      <div class="card-top">
+        <h2 class="title">CapCat</h2>
+        <span class="badge badge-violet">Studio Vidéo</span>
+      </div>
+      <p class="desc">Éditeur vidéo multi-pistes 100 % local et sans filigrane : sous-titres IA, détourage, animations, 100+ effets, keyframes et export 4K — dans une interface sombre Obsidian &amp; Violet.</p>
+      <div class="tags">
+        <span class="tag">Sans filigrane</span>
+        <span class="tag">100 % local</span>
+        <span class="tag">Export 4K</span>
+        <span class="tag">Windows &amp; Android</span>
+      </div>
+      <div class="btns">
+        <a class="btn btn-violet" href="https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.14/CapCat-Windows-x64.zip"><span>Télécharger CapCat Windows (ZIP)</span><small>v0.2.14</small></a>
+        <a class="btn btn-ghost" href="https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.14/CapCat-0.2.14-android.apk"><span>Télécharger CapCat Android (APK)</span><small>v0.2.14</small></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-top">
+        <h2 class="title">Nartya</h2>
+        <span class="badge badge-coral">Anime &amp; Cast TV</span>
+      </div>
+      <p class="desc">Application anime avec thème dynamique, clips vidéo/audio, sous-titres, Cast TV avancé, 9 parures de profil gratuites et mises à jour automatiques Android.</p>
+      <div class="tags">
+        <span class="tag">Auto-update Android</span>
+        <span class="tag">Cast TV</span>
+        <span class="tag">Clips</span>
+        <span class="tag">Windows &amp; Android</span>
+      </div>
+      <div class="btns">
+        <a class="btn btn-coral" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-1.13.28-android.apk"><span>Télécharger Nartya Android (APK)</span><small>v1.13.28</small></a>
+        <a class="btn btn-ghost" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-Windows-x64.exe"><span>Télécharger Nartya Windows (EXE)</span><small>v1.42.0</small></a>
+      </div>
+    </section>
   </main>
+
+  <footer>Hébergé sur GitHub Releases · valtapp/nartya-updates</footer>
 </body>
 </html>
