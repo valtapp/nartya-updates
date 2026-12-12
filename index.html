@@ -6,6 +6,7 @@
   <title>CapCat &amp; Nartya — Studio Vidéo &amp; Univers Anime</title>
   <meta name="description" content="Téléchargez CapCat (éditeur vidéo 4K 100 % local sans filigrane) et Nartya (application anime avec Cast TV, clips et thèmes dynamiques) sur Windows et Android." />
   <meta name="theme-color" content="#09080e" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -744,7 +745,15 @@
     function detectPlatform() {
       const ua = navigator.userAgent || "";
       const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
-      if (/android/i.test(ua) || /android/i.test(plat)) return "android";
+      const isMobileUAD = Boolean(navigator.userAgentData && navigator.userAgentData.mobile);
+      const isTouchPhone =
+        navigator.maxTouchPoints > 1 &&
+        window.matchMedia &&
+        window.matchMedia("(pointer: coarse)").matches &&
+        !/Windows/i.test(ua);
+      if (/android|mobile/i.test(ua) || /android/i.test(plat) || isMobileUAD || isTouchPhone) {
+        return "android";
+      }
       return "windows";
     }
 
