@@ -163,6 +163,25 @@
     }
     .btn-glass:hover { background: rgba(255,255,255,0.11); border-color: rgba(255,255,255,0.24); }
     .btn small { opacity: 0.78; font-weight: 600; font-size: 12px; }
+    .rec-badge {
+      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 6px;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(255,255,255,0.22); color: #fff; margin-left: 6px;
+    }
+    .plat-switch {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 18px;
+    }
+    .plat-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      transition: all .2s var(--ease);
+    }
+    .plat-btn.active {
+      background: rgba(168,85,247,0.24); color: #f3e8ff;
+      box-shadow: inset 0 0 0 1px rgba(192,132,252,0.45);
+    }
 
     /* Interactive Hero Stage Mockup */
     .stage-shell {
@@ -410,24 +429,28 @@
     <header class="hero">
       <div class="status-pill">
         <span class="pulse-dot"></span>
-        <span>En ligne · CapCat v0.2.16 &amp; Nartya v1.13.28</span>
+        <span id="detected-label">En ligne · CapCat v0.2.16 &amp; Nartya v1.13.28</span>
       </div>
       <h1><span class="grad-text">Créez vos vidéos.<br/>Vivez vos animes.</span></h1>
       <p class="hero-sub">
         Deux applications pensées dans le même esprit Obsidian &amp; Glass : <strong>CapCat</strong> pour le montage vidéo 4K 100 % local sans filigrane, et <strong>Nartya</strong> pour regarder vos animes avec Cast TV, clips et thèmes dynamiques.
       </p>
+      <div class="plat-switch" role="group" aria-label="Choisir la plateforme">
+        <button type="button" class="plat-btn" data-plat="windows">Windows</button>
+        <button type="button" class="plat-btn" data-plat="android">Android</button>
+      </div>
       <div class="hero-actions">
-        <a class="btn btn-violet" href="https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-Windows-x64.zip">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          <span>CapCat Windows</span>
+        <a id="hero-capcat-btn" class="btn btn-violet" href="https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-Windows-x64.zip">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="hero-capcat-text">Télécharger CapCat Windows</span>
           <small>v0.2.16</small>
         </a>
-        <a class="btn btn-coral" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-1.13.28-android.apk">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          <span>Nartya Android</span>
-          <small>v1.13.28</small>
+        <a id="hero-nartya-btn" class="btn btn-coral" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-Windows-x64.exe">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="hero-nartya-text">Télécharger Nartya Windows</span>
+          <small>v1.42.0</small>
         </a>
-        <a class="btn btn-glass" href="#capcat">Voir toutes les versions</a>
+        <a class="btn btn-glass" href="#all-versions">Toutes les versions</a>
       </div>
 
       <!-- Interactive Studio Preview -->
@@ -528,7 +551,8 @@
     </header>
 
     <!-- CAPCAT SECTION -->
-    <section id="capcat" class="block">
+    <section id="all-versions" class="block">
+      <div id="capcat"></div>
       <div class="section-head reveal">
         <div>
           <span class="eyebrow eyebrow-violet">Studio Vidéo · Windows &amp; Android</span>
@@ -549,13 +573,13 @@
           <div class="dl-meta">
             <span>Gratuit</span><span>Sans filigrane</span><span>27 langues</span><span>100 % hors ligne</span>
           </div>
-          <div class="dl-stack">
-            <a class="btn btn-violet" href="https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-Windows-x64.zip">
-              <span>CapCat Windows x64 (ZIP)</span>
+          <div class="dl-stack" id="capcat-dl-stack">
+            <a class="btn btn-violet" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-Windows-x64.zip">
+              <span>CapCat Windows x64 (ZIP) <span class="rec-badge" data-rec="windows">Votre appareil</span></span>
               <small>v0.2.16 · ~149 Mo</small>
             </a>
-            <a class="btn btn-glass" href="https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-0.2.16-android.apk">
-              <span>CapCat Android (APK)</span>
+            <a class="btn btn-glass" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-0.2.16-android.apk">
+              <span>CapCat Android (APK) <span class="rec-badge" data-rec="android" style="display:none">Votre appareil</span></span>
               <small>v0.2.16 · Moteur natif ARM64</small>
             </a>
           </div>
@@ -651,13 +675,13 @@
           <div class="dl-meta">
             <span>Auto-update Android</span><span>Cast TV</span><span>Mode Hors ligne</span>
           </div>
-          <div class="dl-stack">
-            <a class="btn btn-coral" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-1.13.28-android.apk">
-              <span>Nartya Android (APK)</span>
+          <div class="dl-stack" id="nartya-dl-stack">
+            <a class="btn btn-coral" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-1.13.28-android.apk">
+              <span>Nartya Android (APK) <span class="rec-badge" data-rec="android" style="display:none">Votre appareil</span></span>
               <small>v1.13.28</small>
             </a>
-            <a class="btn btn-glass" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-Windows-x64.exe">
-              <span>Nartya Windows x64 (EXE)</span>
+            <a class="btn btn-glass" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-Windows-x64.exe">
+              <span>Nartya Windows x64 (EXE) <span class="rec-badge" data-rec="windows">Votre appareil</span></span>
               <small>v1.42.0</small>
             </a>
           </div>
@@ -695,6 +719,88 @@
   </footer>
 
   <script>
+    // Auto-détection de plateforme (Android vs Windows) + mise en avant instantanée
+    const LINKS = {
+      windows: {
+        label: "Windows détecté · Téléchargements directs prêts",
+        capcatUrl: "https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-Windows-x64.zip",
+        capcatText: "Télécharger CapCat Windows",
+        capcatVer: "v0.2.16",
+        nartyaUrl: "https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-Windows-x64.exe",
+        nartyaText: "Télécharger Nartya Windows",
+        nartyaVer: "v1.42.0"
+      },
+      android: {
+        label: "Android détecté · APK directs prêts à installer",
+        capcatUrl: "https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-0.2.16-android.apk",
+        capcatText: "Télécharger CapCat Android",
+        capcatVer: "v0.2.16",
+        nartyaUrl: "https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-1.13.28-android.apk",
+        nartyaText: "Télécharger Nartya Android",
+        nartyaVer: "v1.13.28"
+      }
+    };
+
+    function detectPlatform() {
+      const ua = navigator.userAgent || "";
+      const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+      if (/android/i.test(ua) || /android/i.test(plat)) return "android";
+      return "windows";
+    }
+
+    function applyPlatform(os) {
+      const cfg = LINKS[os] || LINKS.windows;
+      const lbl = document.getElementById("detected-label");
+      if (lbl) lbl.textContent = cfg.label;
+
+      const cBtn = document.getElementById("hero-capcat-btn");
+      const cTxt = document.getElementById("hero-capcat-text");
+      if (cBtn && cTxt) {
+        cBtn.href = cfg.capcatUrl;
+        cTxt.textContent = cfg.capcatText;
+        const sm = cBtn.querySelector("small");
+        if (sm) sm.textContent = cfg.capcatVer;
+      }
+
+      const nBtn = document.getElementById("hero-nartya-btn");
+      const nTxt = document.getElementById("hero-nartya-text");
+      if (nBtn && nTxt) {
+        nBtn.href = cfg.nartyaUrl;
+        nTxt.textContent = cfg.nartyaText;
+        const sm = nBtn.querySelector("small");
+        if (sm) sm.textContent = cfg.nartyaVer;
+      }
+
+      document.querySelectorAll(".plat-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.plat === os);
+      });
+
+      // Remonte le bouton de la plateforme détectée en premier dans chaque carte de "Toutes les versions"
+      [
+        { id: "capcat-dl-stack", primaryClass: "btn-violet" },
+        { id: "nartya-dl-stack", primaryClass: "btn-coral" }
+      ].forEach(({ id, primaryClass }) => {
+        const stack = document.getElementById(id);
+        if (!stack) return;
+        const links = Array.from(stack.querySelectorAll("a[data-os]"));
+        links.sort((a, b) => (a.dataset.os === os ? -1 : b.dataset.os === os ? 1 : 0));
+        links.forEach((a, idx) => {
+          stack.appendChild(a);
+          a.classList.remove("btn-violet", "btn-coral", "btn-glass");
+          a.classList.add(idx === 0 ? primaryClass : "btn-glass");
+        });
+      });
+
+      document.querySelectorAll("[data-rec]").forEach((badge) => {
+        badge.style.display = badge.dataset.rec === os ? "inline-flex" : "none";
+      });
+    }
+
+    applyPlatform(detectPlatform());
+    document.querySelectorAll(".plat-btn").forEach((b) => {
+      b.addEventListener("click", () => applyPlatform(b.dataset.plat));
+    });
+
     // Interactive stage switcher
     const titles = {
       capcat: "CapCat Studio v0.2.16 — Projet_4K_Edit.capcat",
