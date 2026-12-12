@@ -1,8 +1,8 @@
 {
-  "version": "2.0.4",
-  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.4/DiscoCord-Windows-x64.zip",
-  "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.4/DiscoCord-2.0.4-android.apk",
+  "version": "2.0.5",
+  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.5/DiscoCord-Windows-x64.zip",
+  "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.5/DiscoCord-2.0.5-android.apk",
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
-  "releasedAt": "2026-12-12T18:28:54.662Z",
+  "releasedAt": "2026-12-12T20:25:27.870Z",
   "notes": "Paramètres 100 % français unifiés Obsidian, thèmes BetterDiscord en 1 clic, dossiers personnalisés (images/GIFs & halos réglables), export/import PC ↔ Mobile, changement d'icône d'application et version Android."
 }
