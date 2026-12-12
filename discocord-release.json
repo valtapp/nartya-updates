@@ -1,7 +1,8 @@
 {
-  "version": "1.0.2",
-  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/discocord-v1.0.2/DiscoCord-Windows-x64.zip",
+  "version": "2.0.0",
+  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.0/DiscoCord-Windows-x64.zip",
+  "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.0/DiscoCord-2.0.0-android.apk",
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
-  "releasedAt": "2026-12-12T14:39:51.562Z",
-  "notes": "Thème Obsidian & Violet, barre de titre fine Nartya, 5 Halos lumineux, Mode Zen, favoris épinglés, copie & traduction FR et messages programmés."
+  "releasedAt": "2026-12-12T16:47:56.269Z",
+  "notes": "Paramètres 100 % français unifiés Obsidian, thèmes BetterDiscord en 1 clic, dossiers personnalisés (images/GIFs & halos réglables), export/import PC ↔ Mobile, changement d'icône d'application et version Android."
 }
