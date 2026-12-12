@@ -451,10 +451,10 @@
           <span id="hero-nartya-text">Télécharger Nartya Windows</span>
           <small>v1.42.0</small>
         </a>
-        <a id="hero-discocord-btn" class="btn btn-glass" href="https://github.com/valtapp/nartya-updates/releases/download/discocord-v1.0.2/DiscoCord-Windows-x64.zip">
+        <a id="hero-discocord-btn" class="btn btn-glass" href="https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.0/DiscoCord-Windows-x64.zip">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>DiscoCord Windows</span>
-          <small>v1.0.2</small>
+          <span id="hero-discocord-text">Télécharger DiscoCord Windows</span>
+          <small>v2.0.0</small>
         </a>
         <a class="btn btn-glass" href="#all-versions">Toutes les versions</a>
       </div>
@@ -699,9 +699,9 @@
     <section id="discocord" class="block">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow eyebrow-violet">Client Discord Obsidian · Windows x64</span>
+          <span class="eyebrow eyebrow-violet">Client Discord Obsidian · Windows &amp; Android</span>
           <h2>DiscoCord</h2>
-          <p>Client Discord autonome retravaillé dans la DA Obsidian &amp; Violet : barre de titre fine personnalisée, halos lumineux, Mode Zen, salons favoris épinglés, traduction FR et messages programmés.</p>
+          <p>Client Discord autonome 100 % en français : thèmes BetterDiscord en 1 clic, dossiers personnalisés (images/GIFs &amp; halos), export/import PC ↔ Mobile, icône d'app personnalisable, Mode Zen et messages programmés.</p>
         </div>
       </div>
 
@@ -711,16 +711,20 @@
             <div class="icon-box icon-violet">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             </div>
-            <h3>Télécharger DiscoCord v1.0.2</h3>
-            <p>Application Windows portable complète (basée sur Vesktop / Vencord) avec vérificateur de mises à jour intégré dans la barre supérieure.</p>
+            <h3>Télécharger DiscoCord v2.0.0</h3>
+            <p>Application Windows avec mise à jour automatique intégrée + application Android native avec changement d'icône et synchro de dossiers PC ↔ Mobile.</p>
           </div>
           <div class="dl-meta">
-            <span>Barre fine Nartya</span><span>5 Halos</span><span>Mode Zen</span><span>Messages programmés</span>
+            <span>Auto-update intégré</span><span>Thèmes BetterDiscord</span><span>Dossiers GIF/Halo</span><span>Synchro PC ↔ Mobile</span>
           </div>
-          <div class="dl-stack">
-            <a class="btn btn-violet" href="https://github.com/valtapp/nartya-updates/releases/download/discocord-v1.0.2/DiscoCord-Windows-x64.zip">
+          <div class="dl-stack" id="discocord-dl-stack">
+            <a class="btn btn-violet" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.0/DiscoCord-Windows-x64.zip">
               <span>DiscoCord Windows x64 (ZIP) <span class="rec-badge" data-rec="windows">Votre appareil</span></span>
-              <small>v1.0.2 · Portable</small>
+              <small>v2.0.0 · Auto-update intégré</small>
+            </a>
+            <a class="btn btn-glass" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.0/DiscoCord-2.0.0-android.apk">
+              <span>DiscoCord Android (APK) <span class="rec-badge" data-rec="android" style="display:none">Votre appareil</span></span>
+              <small>v2.0.0 · 6 icônes &amp; Synchro JSON</small>
             </a>
           </div>
         </div>
@@ -799,7 +803,10 @@
         capcatVer: "v0.2.18",
         nartyaUrl: "https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-Windows-x64.exe",
         nartyaText: "Télécharger Nartya Windows",
-        nartyaVer: "v1.42.0"
+        nartyaVer: "v1.42.0",
+        discocordUrl: "https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.0/DiscoCord-Windows-x64.zip",
+        discocordText: "Télécharger DiscoCord Windows",
+        discocordVer: "v2.0.0"
       },
       android: {
         label: "Android détecté · APK directs prêts à installer",
@@ -808,7 +815,10 @@
         capcatVer: "v0.2.18",
         nartyaUrl: "https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-1.13.28-android.apk",
         nartyaText: "Télécharger Nartya Android",
-        nartyaVer: "v1.13.28"
+        nartyaVer: "v1.13.28",
+        discocordUrl: "https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.0/DiscoCord-2.0.0-android.apk",
+        discocordText: "Télécharger DiscoCord Android",
+        discocordVer: "v2.0.0"
       }
     };
 
@@ -850,6 +860,15 @@
         if (sm) sm.textContent = cfg.nartyaVer;
       }
 
+      const dBtn = document.getElementById("hero-discocord-btn");
+      const dTxt = document.getElementById("hero-discocord-text");
+      if (dBtn && dTxt) {
+        dBtn.href = cfg.discocordUrl;
+        dTxt.textContent = cfg.discocordText;
+        const sm = dBtn.querySelector("small");
+        if (sm) sm.textContent = cfg.discocordVer;
+      }
+
       document.querySelectorAll(".plat-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.plat === os);
       });
@@ -857,7 +876,8 @@
       // Remonte le bouton de la plateforme détectée en premier dans chaque carte de "Toutes les versions"
       [
         { id: "capcat-dl-stack", primaryClass: "btn-violet" },
-        { id: "nartya-dl-stack", primaryClass: "btn-coral" }
+        { id: "nartya-dl-stack", primaryClass: "btn-coral" },
+        { id: "discocord-dl-stack", primaryClass: "btn-violet" }
       ].forEach(({ id, primaryClass }) => {
         const stack = document.getElementById(id);
         if (!stack) return;
