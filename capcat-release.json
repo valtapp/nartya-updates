@@ -1,9 +1,9 @@
 {
-  "version": "0.2.15",
-  "versionCode": 16777743,
-  "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.15/CapCat-0.2.15-android.apk",
-  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.15/CapCat-Windows-x64.zip",
+  "version": "0.2.16",
+  "versionCode": 16777744,
+  "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-0.2.16-android.apk",
+  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.16/CapCat-Windows-x64.zip",
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
-  "releasedAt": "2026-12-12T10:02:48.947Z",
-  "notes": "Aperçus animés des animations & effets, 16 combos Toute la durée, intensité de boucle et mise à jour intégrée."
+  "releasedAt": "2026-12-12T10:15:10.026Z",
+  "notes": "Aperçus animés Transitions/Effets/Filtres partout, intensité du flou d'arrière-plan et 16 modèles de texte avec aperçu en direct."
 }
