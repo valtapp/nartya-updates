@@ -1,6 +1,7 @@
 {
   "version": "2.2.0",
-  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases",
+  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.2.0/Spotifit-Setup-2.2.0.exe",
+  "sizeMb": 152,
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
   "releasedAt": "2026-12-13T00:00:00.000Z",
   "notes": "Interface entièrement en français et nouvelles vignettes au survol : halo lumineux qui suit le curseur, inclinaison de la pochette et bouton Lecture sur chaque album, playlist et mix."

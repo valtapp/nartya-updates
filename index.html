@@ -489,7 +489,7 @@
           <span id="hero-discocord-text">Télécharger DiscoCord Windows</span>
           <small>v2.0.5</small>
         </a>
-        <a id="hero-spotifit-btn" class="btn btn-glass" href="https://github.com/valtapp/nartya-updates/releases">
+        <a id="hero-spotifit-btn" class="btn btn-spotifit" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.2.0/Spotifit-Setup-2.2.0.exe">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span id="hero-spotifit-text">Télécharger Spotifit Windows</span>
           <small id="hero-spotifit-ver">Musique</small>
@@ -893,9 +893,9 @@
             <span>Auto-update intégré</span><span>Français</span><span>Windows x64</span>
           </div>
           <div class="dl-stack" id="spotifit-dl-stack">
-            <a class="btn btn-spotifit" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases">
+            <a class="btn btn-spotifit" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.2.0/Spotifit-Setup-2.2.0.exe">
               <span>Spotifit Windows x64 (EXE) <span class="rec-badge" data-rec="windows">Votre appareil</span></span>
-              <small id="spotifit-dl-version">Voir les versions</small>
+              <small id="spotifit-dl-version">v2.2.0 · ~152 Mo</small>
             </a>
           </div>
         </div>
@@ -1073,9 +1073,10 @@
           const dl = document.querySelector('#spotifit-dl-stack a[data-os="windows"]');
           if (dl && data.windowsUrl) dl.href = data.windowsUrl;
           const dlVer = document.getElementById("spotifit-dl-version");
-          if (dlVer) dlVer.textContent = "v" + data.version + " · Auto-update intégré";
-          if (smokeBtn && data.windowsUrl) smokeBtn.classList.add("btn-spotifit");
-          if (smokeBtn && data.windowsUrl) smokeBtn.classList.remove("btn-glass");
+          if (dlVer) {
+            dlVer.textContent =
+              "v" + data.version + (data.sizeMb ? " · ~" + data.sizeMb + " Mo" : "");
+          }
         })
         .catch(() => {});
     })();
