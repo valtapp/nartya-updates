@@ -4,7 +4,7 @@
   "sizeMb": 152,
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
   "releasedAt": "2026-12-13T00:00:00.000Z",
-  "notes": "Interface entièrement en français et nouvelles vignettes au survol : halo lumineux qui suit le curseur, inclinaison de la pochette et bouton Lecture sur chaque album, playlist et mix. Version Android incluse : meme application, playback YouTube via le pont natif.",
+  "notes": "Interface entièrement en français et vignettes au survol sur PC. Version Android avec la mise en page téléphone : barre d onglets en bas, fiches album et artiste empilées, réglages plein écran et lecteur adapté, lecture audio YouTube comprise.",
   "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.2.0/Spotifit-Android-2.2.0.apk",
   "androidSizeMb": 7
 }
