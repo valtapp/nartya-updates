@@ -258,6 +258,11 @@
     details.faq summary span { color: var(--green); font-size: 18px; line-height: 1; transition: transform .2s var(--ease); }
     details.faq[open] summary span { transform: rotate(45deg); }
     details.faq p { margin: 12px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+    details.faq ol { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: 13.5px; line-height: 1.65; display: grid; gap: 6px; }
+    details.faq ol li::marker { color: var(--green); font-weight: 700; }
+    details.faq p + p { margin-top: 8px; }
+    details.faq a { color: var(--green); text-decoration: none; border-bottom: 1px solid var(--green-line); }
+    details.faq a:hover { border-bottom-color: var(--green); }
     details.faq code {
       background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 6px;
       font-size: 12.5px;
@@ -623,16 +628,36 @@
       </div>
       <div class="faq-grid reveal">
         <details class="faq" open>
-          <summary>Comment installer une application sur Windows ? <span>+</span></summary>
-          <p>Pour Spotifit et Nartya, lance le fichier <code>.exe</code> et suis l'installation. Pour CapCat et DiscoCord, télécharge le <code>.zip</code>, fais un clic droit puis « Extraire tout… », et lance l'exécutable du dossier.</p>
+          <summary>Installer Nartya sur Windows <span>+</span></summary>
+          <ol>
+            <li>Télécharge <code>Nartya-Windows-x64.exe</code> avec le bouton de la section Nartya.</li>
+            <li>Lance le fichier. Si Windows affiche « Windows a protégé votre ordinateur », clique sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>. Les applications ne sont pas signées par un certificat payant.</li>
+            <li>L'installation se fait sans droit administrateur, dans <code>%LOCALAPPDATA%\Programs\Nartya</code>. L'application s'ouvre à la fin.</li>
+            <li>Pour désinstaller : Paramètres Windows, Applications, Nartya, Désinstaller. Ou lance <code>uninstall.exe</code> dans le dossier d'installation.</li>
+          </ol>
+          <p>Une nouvelle version s'installe par-dessus l'ancienne. Tes données ne bougent pas : elles sont dans <code>%APPDATA%\Nartya</code>.</p>
         </details>
         <details class="faq">
-          <summary>Windows affiche un avertissement de sécurité ? <span>+</span></summary>
-          <p>Les applications ne sont pas signées par un certificat payant. Clique sur <strong>Informations complémentaires</strong> puis <strong>Exécuter quand même</strong>.</p>
+          <summary>Installer Nartya sur Android <span>+</span></summary>
+          <ol>
+            <li>Télécharge le fichier <code>Nartya-1.13.28-android.apk</code>.</li>
+            <li>Ouvre le fichier depuis les notifications ou depuis l'application Fichiers.</li>
+            <li>Si Android le demande, autorise « Installer des applications inconnues » pour l'application qui ouvre le fichier (Chrome ou Fichiers), puis reviens en arrière et appuie sur Installer.</li>
+          </ol>
+          <p>Une fois installée, l'application télécharge elle-même les nouvelles versions.</p>
         </details>
         <details class="faq">
-          <summary>Comment installer un APK sur Android ? <span>+</span></summary>
-          <p>Ouvre le fichier <code>.apk</code> téléchargé et autorise l'installation d'applications inconnues si Android le demande. Ensuite, Nartya et DiscoCord installent leurs mises à jour depuis l'application.</p>
+          <summary>Installer Spotifit <span>+</span></summary>
+          <p>Télécharge <code>Spotifit-Setup-2.3.0.exe</code> et lance-le : c'est un installeur classique. Sur Windows, l'application installe ensuite ses mises à jour toute seule.</p>
+        </details>
+        <details class="faq">
+          <summary>Installer CapCat, DiscoCord ou Netiflix sur Windows <span>+</span></summary>
+          <p>Ces applications sont livrées en archive. Télécharge le fichier <code>.zip</code>, fais un clic droit dessus, puis <strong>Extraire tout…</strong>. Ouvre le dossier extrait et lance l'exécutable. Ne lance pas l'exécutable depuis l'intérieur du zip : il ne pourrait pas écrire ses fichiers. Garde ce dossier, c'est l'application elle-même.</p>
+        </details>
+        <details class="faq">
+          <summary>Et la version patchée de Nartya ? <span>+</span></summary>
+          <p>La version patchée est une version modifiée de Nartya, avec des correctifs et des améliorations internes. Elle est publiée dans le dépôt <a href="https://github.com/valtapp/Nartya-Patch" target="_blank" rel="noopener">Nartya-Patch</a>, pas sur cette page.</p>
+          <p>Elle s'installe de la même façon : lance son fichier <code>.exe</code> Windows et accepte l'avertissement de Windows. Elle s'installe au même endroit que la version normale et garde les mêmes données, dans <code>%APPDATA%\Nartya</code> : favoris, historique et session restent en place. N'installe pas les deux versions côte à côte : la dernière installée remplace l'autre.</p>
         </details>
         <details class="faq">
           <summary>Les applications sont-elles gratuites ? <span>+</span></summary>
