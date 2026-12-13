@@ -887,15 +887,19 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             </div>
             <h3>Télécharger Spotifit</h3>
-            <p>Installateur Windows (NSIS). Une fois installé, l'application détecte seule les nouvelles versions publiées ici.</p>
+            <p>Installateur Windows (NSIS) ou APK Android : la même application des deux côtés. Sur Windows, l'application détecte seule les nouvelles versions publiées ici.</p>
           </div>
           <div class="dl-meta">
-            <span>Auto-update intégré</span><span>Français</span><span>Windows x64</span>
+            <span>Auto-update intégré</span><span>Français</span><span>Windows x64</span><span>Android 6+</span>
           </div>
           <div class="dl-stack" id="spotifit-dl-stack">
             <a class="btn btn-spotifit" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.2.0/Spotifit-Setup-2.2.0.exe">
               <span>Spotifit Windows x64 (EXE) <span class="rec-badge" data-rec="windows">Votre appareil</span></span>
               <small id="spotifit-dl-version">v2.2.0 · ~152 Mo</small>
+            </a>
+            <a class="btn btn-spotifit" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.2.0/Spotifit-Android-2.2.0.apk">
+              <span>Spotifit Android (APK)</span>
+              <small id="spotifit-android-version">v2.2.0 · ~7 Mo</small>
             </a>
           </div>
         </div>
@@ -976,6 +980,7 @@
     }
 
     function applyPlatform(os) {
+      window.__spotifitOs = os;
       const cfg = LINKS[os] || LINKS.windows;
       const lbl = document.getElementById("detected-label");
       if (lbl) lbl.textContent = cfg.label;
@@ -1066,12 +1071,25 @@
           if (!data || !data.version) return;
           const smoke = document.getElementById("hero-spotifit-ver");
           if (smoke) smoke.textContent = "v" + data.version;
+          const android = window.__spotifitOs === "android";
+          const heroUrl = android ? data.androidUrl : data.windowsUrl;
           const smokeBtn = document.getElementById("hero-spotifit-btn");
           const smokeText = document.getElementById("hero-spotifit-text");
-          if (smokeBtn && data.windowsUrl) smokeBtn.href = data.windowsUrl;
-          if (smokeText) smokeText.textContent = "Télécharger Spotifit Windows";
+          if (smokeBtn && heroUrl) smokeBtn.href = heroUrl;
+          if (smokeText) {
+            smokeText.textContent = android
+              ? "Télécharger Spotifit Android"
+              : "Télécharger Spotifit Windows";
+          }
           const dl = document.querySelector('#spotifit-dl-stack a[data-os="windows"]');
           if (dl && data.windowsUrl) dl.href = data.windowsUrl;
+          const dlAndroid = document.querySelector('#spotifit-dl-stack a[data-os="android"]');
+          if (dlAndroid && data.androidUrl) dlAndroid.href = data.androidUrl;
+          const dlAndroidVer = document.getElementById("spotifit-android-version");
+          if (dlAndroidVer) {
+            dlAndroidVer.textContent =
+              "v" + data.version + (data.androidSizeMb ? " · ~" + data.androidSizeMb + " Mo" : "");
+          }
           const dlVer = document.getElementById("spotifit-dl-version");
           if (dlVer) {
             dlVer.textContent =
