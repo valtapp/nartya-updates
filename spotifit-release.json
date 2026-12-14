@@ -1,10 +1,12 @@
 {
-  "version": "2.3.0",
+  "version": "2.3.1",
   "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.3.0/Spotifit-Setup-2.3.0.exe",
   "sizeMb": 152,
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
-  "releasedAt": "2026-12-13T12:00:00.000Z",
-  "notes": "Mise à jour intégrée : Spotifit vérifie les nouvelles versions, affiche une notification dans les réglages et s'installe directement depuis l'application, sans ouvrir le navigateur.",
-  "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.2.0/Spotifit-Android-2.2.0.apk",
-  "androidSizeMb": 7
+  "releasedAt": "2026-12-14T00:00:00.000Z",
+  "notes": "Spotifit Android 2.3.1 : bouton favoris, minuterie de lecture et corrections.",
+  "androidVersion": "2.3.1",
+  "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.3.1/Spotifit-Android-2.3.1.apk",
+  "androidSizeMb": 6.6,
+  "androidSha256": "87369daaf074183f8b5c43eb533a17152857085ed7e46e5947b35098f6ec31b2"
 }
