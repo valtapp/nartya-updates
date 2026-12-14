@@ -8,5 +8,12 @@
   "sha256": "b3f96587d205125947ca5de54e41f7898429e27d9688569d078b3549196bb451",
   "size": 45177994,
   "releasedAt": "2026-12-12T08:51:43.979Z",
-  "changelog": []
+  "changelog": [],
+  "androidSignerSha256": "97:68:F3:AC:91:A6:4C:0E:8C:05:43:1B:C2:CA:78:A8:30:D1:20:DE:03:95:7B:44:05:8E:7B:6F:F7:4B:57:59",
+  "minAndroid": "7.0",
+  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-Windows-x64.exe",
+  "windowsVersion": "1.13.28",
+  "windowsSize": 54619259,
+  "windowsSha256": "cf93f05f9bd44956190e94de6c61e43ca78865d8b99889fdefc799e023ba87a0",
+  "verifiedAt": "2026-12-14"
 }

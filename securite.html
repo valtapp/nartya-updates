@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sécurité et provenance des fichiers — Nartya</title>
+  <meta name="description" content="Qui publie les applications Nartya, d'où viennent les fichiers, comment vérifier une empreinte sha256 et que faire si un lien semble faux." />
+  <meta name="theme-color" content="#060706" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060706'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%231ed760'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="brand" href="index.html">
+        <b>Nartya</b><span class="slash">/</span><span class="sub">téléchargements</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="index.html#spotifit">Spotifit</a>
+        <a href="index.html#capcat">CapCat</a>
+        <a href="index.html#nartya">Nartya</a>
+        <a href="index.html#discocord">DiscoCord</a>
+        <a href="index.html#verifier">Vérifier</a>
+        <a href="securite.html" aria-current="true">Sécurité</a>
+      </nav>
+      <a class="bar-cta" href="index.html#applications">Télécharger</a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="wrap">
+      <header class="doc-head">
+        <p class="eyebrow">Sécurité · 14 déc. 2026</p>
+        <h1>Qui publie, d'où vient chaque fichier, et comment le vérifier.</h1>
+        <p>
+          Ce site est une page statique. Il ne stocke aucun fichier, ne demande aucun compte et
+          ne mesure pas les visites. Les applications se téléchargent directement depuis les
+          releases GitHub du dépôt.
+        </p>
+      </header>
+
+      <div class="prose">
+        <h2>Qui publie les applications</h2>
+        <p>
+          Les applications sont publiées par le compte GitHub <strong>valtapp</strong>, sur le dépôt
+          public <a href="https://github.com/valtapp/nartya-updates">nartya-updates</a>. Ce dépôt contient
+          la page que tu lis et quatre fichiers de version : <code>android-release.json</code>,
+          <code>spotifit-release.json</code>, <code>capcat-release.json</code> et
+          <code>discocord-release.json</code>.
+        </p>
+        <p>
+          Ces quatre fichiers sont la source de vérité. Les applications les lisent pour savoir si une
+          nouvelle version existe. La page les lit aussi, pour afficher la version, la date, la taille
+          et l'empreinte affichées sur chaque fiche. Si un fichier ne répond pas, la page garde les
+          dernières valeurs connues.
+        </p>
+
+        <h2>D'où viennent les fichiers</h2>
+        <p>
+          Aucun exécutable, aucun APK et aucune archive ne sont stockés dans le dépôt ni sur le site.
+          Chaque fichier est joint à une release GitHub, et l'adresse suit toujours ce modèle :
+        </p>
+        <p><code class="cmd">https://github.com/valtapp/nartya-updates/releases/download/&lt;tag&gt;/&lt;fichier&gt;</code></p>
+        <p>
+          Un tag a la forme <code>v1.13.28</code>, <code>spotifit-v2.3.0</code>,
+          <code>capcat-v0.2.18</code> ou <code>discocord-v2.0.6</code>. Chaque fiche donne le lien
+          vers la release d'origine : c'est la seule adresse à retenir si tu veux repartir de zéro.
+        </p>
+
+        <h2>Ce que la page affiche pour chaque fichier</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Information</th><th scope="col">Origine</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Version</td><td>Champ de version du fichier JSON de l'application. Si le numéro de la version Windows diffère, il est lu dans le nom du fichier.</td></tr>
+              <tr><td>Date de publication</td><td>Champ <code>releasedAt</code> du fichier JSON.</td></tr>
+              <tr><td>Taille réelle</td><td>Taille en octets du fichier publié, vérifiée en le téléchargeant. Elle peut s'afficher en mégaoctets arrondis.</td></tr>
+              <tr><td>Empreinte sha256</td><td>Champ <code>sha256</code> ou <code>androidSha256</code> / <code>windowsSha256</code> du fichier JSON.</td></tr>
+              <tr><td>Clé de signature Android</td><td>Empreinte SHA-256 du certificat de signature de l'APK, quand elle est publiée dans le fichier JSON.</td></tr>
+              <tr><td>« Vérifié le »</td><td>Date de la dernière comparaison entre l'empreinte publiée et le fichier réellement téléchargé depuis GitHub.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Vérifier soi-même, en trois étapes</h2>
+        <p>
+          L'empreinte sha256 prouve qu'un fichier est identique, octet pour octet, à celui dont
+          l'empreinte a été publiée. Elle ne prouve pas à elle seule que l'auteur est digne de confiance.
+          Elle prouve que personne n'a modifié le fichier en route, ni sur un miroir, ni dans un cache.
+        </p>
+        <p><strong>Sur Windows</strong>, ouvre PowerShell dans le dossier du fichier :</p>
+        <p><code class="cmd">Get-FileHash .\Nartya-Windows-x64.exe -Algorithm SHA256</code></p>
+        <p>
+          <strong>Sur Android</strong>, avec Termux (gratuit, F-Droid) :
+        </p>
+        <p><code class="cmd">sha256sum /sdcard/Download/Nartya-1.13.28-android.apk</code></p>
+        <p>
+          Compare les 64 caractères avec ceux de la fiche, sans espace. Identiques : le fichier est
+          celui publié. Différents : supprime-le et ne l'installe pas.
+        </p>
+
+        <h2>Clés de signature des APK</h2>
+        <p>
+          Un APK peut être signé par plusieurs clés au fil du temps, mais pas par n'importe laquelle.
+          Voici les empreintes SHA-256 des certificats relevées sur les APK publiés le 14 décembre 2026 :
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Application</th><th scope="col">Empreinte de la clé</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nartya</td><td><code>97:68:F3:AC:91:A6:4C:0E:8C:05:43:1B:C2:CA:78:A8:30:D1:20:DE:03:95:7B:44:05:8E:7B:6F:F7:4B:57:59</code></td></tr>
+              <tr><td>CapCat</td><td><code>97:68:F3:AC:91:A6:4C:0E:8C:05:43:1B:C2:CA:78:A8:30:D1:20:DE:03:95:7B:44:05:8E:7B:6F:F7:4B:57:59</code></td></tr>
+              <tr><td>Spotifit</td><td><code>72:20:2F:8A:16:69:1A:2B:37:7F:E2:05:A0:65:21:D7:60:83:CE:7F:11:25:54:5D:BF:80:57:69:00:D4:18:1B</code></td></tr>
+              <tr><td>DiscoCord</td><td><code>33:1B:F6:7E:6A:F9:34:19:3A:E9:7C:22:7E:E7:FD:B3:76:56:D0:AE:FF:90:EA:FB:F8:4C:65:7B:03:95:63:88</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Si un lien semble faux</h2>
+        <ol>
+          <li><strong>N'installe rien.</strong> Un fichier déjà lancé est difficile à rattraper.</li>
+          <li><strong>Regarde le domaine.</strong> Une adresse légitime commence par <code>https://github.com/valtapp/nartya-updates/releases/</code>. Un domaine proche, une extension bizarre ou une page qui demande un mot de passe n'est pas GitHub.</li>
+          <li><strong>Reprends le fichier à la source.</strong> Ouvre <a href="https://github.com/valtapp/nartya-updates/releases">la page des releases</a>, choisis le tag de la version, puis le fichier joint.</li>
+          <li><strong>Compare l'empreinte.</strong> Elle est écrite sur la fiche et dans le fichier JSON. Si elles diffèrent, l'un des deux a changé.</li>
+          <li><strong>Signale-le.</strong> Ouvre une issue sur le dépôt GitHub avec l'adresse suspecte. Ne donne jamais ton mot de passe, ni à un site inconnu, ni dans un message.</li>
+        </ol>
+
+        <div class="callout">
+          <b>Avertissement Windows.</b> Les installateurs Windows ne sont pas signés par un certificat
+          commercial payant. SmartScreen affiche donc « Windows a protégé votre ordinateur ». Cela ne
+          dit rien de la fiabilité du fichier : c'est le comportement normal pour un éditeur sans
+          certificat payant. Vérifie l'empreinte avant de cliquer sur <em>Exécuter quand même</em>.
+        </div>
+
+        <h2>Ce que cette page ne fait pas</h2>
+        <ul>
+          <li>Elle n'analyse pas les fichiers à ta place : aucun antivirus intégré, aucune réputation de fichier.</li>
+          <li>Elle ne certifie pas l'absence de faille dans une application. Une empreinte vérifie l'identité d'un fichier, pas sa qualité.</li>
+          <li>Elle n'affiche pas de statistiques de téléchargement : il n'y a ni traqueur, ni cookie, ni mesure d'audience.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>Nartya · Spotifit · CapCat · DiscoCord — fichiers publics sur GitHub Releases. Aucun traqueur, aucun cookie.</p>
+      <div class="links">
+        <a href="index.html">Accueil</a>
+        <a href="https://github.com/valtapp/nartya-updates/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/valtapp/nartya-updates" target="_blank" rel="noopener">Dépôt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

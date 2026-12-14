@@ -5,5 +5,12 @@
   "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.18/CapCat-Windows-x64.zip",
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
   "releasedAt": "2026-12-12T10:50:28.264Z",
-  "notes": "Refonte complète de la fluidité et de l'interface : transitions animées entre écrans, retours tactiles à ressort, halo lumineux fluide, barre de lecture et panneaux verre poli."
+  "notes": "Refonte complète de la fluidité et de l'interface : transitions animées entre écrans, retours tactiles à ressort, halo lumineux fluide, barre de lecture et panneaux verre poli.",
+  "androidSha256": "db0630cafd01cf46bab849ca6cdf4dfcc75e30909a6adf32b4e3b0991ab6aa8f",
+  "androidSize": 49357671,
+  "androidSignerSha256": "97:68:F3:AC:91:A6:4C:0E:8C:05:43:1B:C2:CA:78:A8:30:D1:20:DE:03:95:7B:44:05:8E:7B:6F:F7:4B:57:59",
+  "minAndroid": "8.0",
+  "windowsSha256": "3f43f679d99ae2dec5c9b31a1249c057368f164b971ae328cc03eb47ca6f0cba",
+  "windowsSize": 156341843,
+  "verifiedAt": "2026-12-14"
 }

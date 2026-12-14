@@ -8,5 +8,12 @@
   "androidVersion": "2.4.2",
   "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.4.2/Spotifit-Android-2.4.2.apk",
   "androidSizeMb": 6.6,
-  "androidSha256": "8cf849fe593c3fd3f879f93bfad8b964208333b3f916ddeb4baaab858fb93d01"
+  "androidSha256": "8cf849fe593c3fd3f879f93bfad8b964208333b3f916ddeb4baaab858fb93d01",
+  "androidSize": 6922190,
+  "androidSignerSha256": "72:20:2F:8A:16:69:1A:2B:37:7F:E2:05:A0:65:21:D7:60:83:CE:7F:11:25:54:5D:BF:80:57:69:00:D4:18:1B",
+  "minAndroid": "6.0",
+  "windowsVersion": "2.3.0",
+  "windowsSize": 159041986,
+  "windowsSha256": "120ad423a4cebb9d52d3d0f4e46a45c3a49bb9da6b64f12e7d32db5c37c436d8",
+  "verifiedAt": "2026-12-14"
 }
