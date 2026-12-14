@@ -180,7 +180,7 @@
       padding: 24px; border-radius: 20px; background: var(--panel);
       border: 1px solid var(--line);
     }
-    @media (max-width: 860px) { .app-section { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .app-section { grid-template-columns: 1fr; gap: 12px; } }
 
     .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
     .app-icon {
@@ -194,7 +194,7 @@
 
     .app-desc { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
     .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .features { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .features { } }
     .feature {
       padding: 13px 14px; border-radius: 12px;
       background: #0d0d0d; border: 1px solid var(--line);
@@ -214,7 +214,7 @@
     }
     .dl-card:hover { border-color: var(--green-line); box-shadow: 0 0 0 1px rgba(30, 215, 96, 0.18); }
     .dl-card h4 { margin: 0; font-size: 15px; font-weight: 800; }
-    .dl-card .dl-note { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .dl-note { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
     .dl-meta { display: flex; flex-wrap: wrap; gap: 6px; }
     .dl-meta span {
       font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
@@ -263,10 +263,7 @@
     details.faq p + p { margin-top: 8px; }
     details.faq a { color: var(--green); text-decoration: none; border-bottom: 1px solid var(--green-line); }
     details.faq a:hover { border-bottom-color: var(--green); }
-    details.faq code {
-      background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 6px;
-      font-size: 12.5px;
-    }
+    details.faq code { background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
 
     footer {
       margin-top: 64px; padding: 28px 20px 44px;
@@ -283,6 +280,10 @@
       .nav-links { display: none; }
       .hero { padding-top: 44px; }
       .app-section { padding: 18px; }
+      .features { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .features { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
@@ -388,11 +389,11 @@
             </span>
             <div>
               <h3>Spotifit</h3>
-              <span id="spotifit-version-label">Version 2.3.1</span>
+              <span id="spotifit-version-label">Version 2.4.1</span>
             </div>
           </div>
           <p class="app-desc" id="spotifit-notes">
-            Spotifit Android 2.3.1 : bouton favoris, minuterie de lecture et corrections.
+            Spotifit Android 2.4.1 : mise a jour integree, bouton favoris, minuterie de lecture et corrections.
           </p>
           <div class="features">
             <div class="feature">
@@ -409,7 +410,7 @@
             </div>
             <div class="feature">
               <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Mises à jour</b>
-              <p>Windows se met à jour tout seul. Android s'installe depuis l'APK.</p>
+              <p>Sur Android, l'application télécharge la nouvelle version et vérifie son empreinte, puis ouvre l'installeur.</p>
             </div>
           </div>
         </div>
@@ -419,15 +420,15 @@
             <h4>Télécharger Spotifit</h4>
             <p class="dl-note">La même application sur PC et sur téléphone.</p>
           </div>
-          <div class="dl-meta"><span>Gratuit</span><span>Français</span><span>Auto-update PC</span></div>
+          <div class="dl-meta"><span>Gratuit</span><span>Français</span><span>Auto-update</span></div>
           <div class="dl-stack" id="spotifit-dl-stack">
             <a class="btn btn-primary" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.3.0/Spotifit-Setup-2.3.0.exe">
               <span>Windows x64 (EXE)<span class="rec-badge" data-rec="windows">Votre appareil</span></span>
               <small id="spotifit-dl-version">v2.3.0 · ~152 Mo</small>
             </a>
-            <a class="btn btn-ghost" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.3.1/Spotifit-Android-2.3.1.apk">
+            <a class="btn btn-ghost" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.4.1/Spotifit-Android-2.4.1.apk">
               <span>Android (APK)<span class="rec-badge" data-rec="android">Votre appareil</span></span>
-              <small id="spotifit-android-version">v2.3.1 · ~6.6 Mo</small>
+              <small id="spotifit-android-version">v2.4.1 · ~6.6 Mo</small>
             </a>
           </div>
         </div>
