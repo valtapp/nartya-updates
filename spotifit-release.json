@@ -1,12 +1,12 @@
 {
-  "version": "2.4.1",
+  "version": "2.4.2",
   "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.3.0/Spotifit-Setup-2.3.0.exe",
   "sizeMb": 152,
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
-  "releasedAt": "2026-12-14T06:30:00.000Z",
-  "notes": "Spotifit Android 2.4.1 : mise a jour integree, bouton favoris, minuterie de lecture et corrections.",
-  "androidVersion": "2.4.1",
-  "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.4.1/Spotifit-Android-2.4.1.apk",
+  "releasedAt": "2026-12-14T06:50:00.000Z",
+  "notes": "Spotifit Android 2.4.2 : corrige le plantage au démarrage, mise a jour integree, bouton favoris et minuterie de lecture.",
+  "androidVersion": "2.4.2",
+  "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.4.2/Spotifit-Android-2.4.2.apk",
   "androidSizeMb": 6.6,
-  "androidSha256": "e271f07c593d1e25c91dff8212c7b3cebc4bf2340ae5a154382d67578679183a"
+  "androidSha256": "8cf849fe593c3fd3f879f93bfad8b964208333b3f916ddeb4baaab858fb93d01"
 }
