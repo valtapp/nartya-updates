@@ -1,1 +1,439 @@
-__PAYLOAD_READ__
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nartya — Applications Windows &amp; Android</title>
+  <meta name="description" content="Téléchargez Spotifit, CapCat, Nartya et DiscoCord sur Windows et Android. Téléchargements directs, mises à jour automatiques, applications gratuites." />
+  <meta name="theme-color" content="#000000" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --panel: #121212;
+      --panel-2: #181818;
+      --panel-3: #1f1f1f;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --text: #ffffff;
+      --muted: #a7a7a7;
+      --dim: #6a6a6a;
+      --green: #1ed760;
+      --green-soft: rgba(30, 215, 96, 0.14);
+      --green-line: rgba(30, 215, 96, 0.55);
+      --radius: 16px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img, svg { display: block; }
+
+    .ambient {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(720px 420px at 50% -12%, rgba(30, 215, 96, 0.16), transparent 70%),
+        radial-gradient(520px 380px at 92% 8%, rgba(30, 215, 96, 0.07), transparent 70%);
+    }
+
+    .container { position: relative; z-index: 2; width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- top bar ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--green); color: #04120a;
+      box-shadow: 0 0 0 1px rgba(30, 215, 96, 0.35), 0 8px 24px rgba(30, 215, 96, 0.28);
+    }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--muted);
+      transition: color .18s var(--ease), background .18s var(--ease);
+    }
+    .nav-links a:hover { color: var(--text); background: var(--panel-3); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+      background: var(--green); color: #04120a;
+      transition: transform .18s var(--ease), background .18s var(--ease);
+    }
+    .nav-cta:hover { background: #3be477; transform: scale(1.03); }
+
+    /* ---------- hero ---------- */
+    .hero { padding: 64px 0 20px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: var(--panel); border: 1px solid var(--line);
+      font-size: 12.5px; font-weight: 600; color: var(--muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(30, 215, 96, 0.14); }
+    .hero h1 {
+      margin: 22px 0 16px; max-width: 820px;
+      font-size: clamp(38px, 6.4vw, 66px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 900;
+    }
+    .hero h1 span { color: var(--green); }
+    .hero p { margin: 0 0 26px; max-width: 620px; font-size: clamp(15px, 1.9vw, 17.5px); line-height: 1.6; color: var(--muted); }
+    .hero p strong { color: var(--text); font-weight: 700; }
+
+    .os-switch {
+      display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 22px;
+      border-radius: 999px; background: var(--panel); border: 1px solid var(--line);
+    }
+    .os-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      transition: all .18s var(--ease);
+    }
+    .os-btn.active { background: var(--green); color: #04120a; }
+
+    /* ---------- app cards ---------- */
+    .app-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin: 34px 0 10px;
+    }
+    @media (max-width: 900px) { .app-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .app-grid { grid-template-columns: 1fr 1fr; gap: 12px; } }
+
+    .app-card {
+      position: relative; display: block; padding: 14px;
+      border-radius: var(--radius); background: var(--panel);
+      border: 1px solid transparent;
+      transition: background .22s var(--ease), box-shadow .22s var(--ease), transform .22s var(--ease);
+    }
+    .app-card:hover, .app-card:focus-visible {
+      background: var(--panel-3); transform: translateY(-3px);
+      box-shadow: 0 0 0 1px var(--green), 0 20px 44px rgba(0, 0, 0, 0.62);
+      outline: none;
+    }
+    .app-cover {
+      position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+      display: grid; place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .app-cover::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.45));
+      opacity: 0; transition: opacity .22s var(--ease);
+    }
+    .app-card:hover .app-cover::after { opacity: 1; }
+    .app-cover svg { width: 42%; height: 42%; color: #fff; opacity: 0.92; }
+    .play-badge {
+      position: absolute; right: 10px; bottom: 10px; z-index: 2;
+      width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--green); color: #04120a;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+      opacity: 0; transform: translateY(10px);
+      transition: opacity .2s var(--ease), transform .2s var(--ease);
+    }
+    .app-card:hover .play-badge, .app-card:focus-visible .play-badge { opacity: 1; transform: translateY(0); }
+    .app-card h3 { margin: 14px 0 4px; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; transition: color .18s var(--ease); }
+    .app-card:hover h3 { color: var(--green); }
+    .app-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .app-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em;
+      padding: 4px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07); color: #d6d6d6;
+    }
+    .tag-green { background: var(--green-soft); color: #86efac; }
+
+    /* ---------- sections ---------- */
+    section.block { padding: 56px 0 8px; }
+    .section-head { margin-bottom: 22px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--green);
+    }
+    .section-head h2 {
+      margin: 10px 0 8px; font-size: clamp(26px, 4vw, 36px);
+      letter-spacing: -0.035em; line-height: 1.08; font-weight: 900;
+    }
+    .section-head p { margin: 0; max-width: 620px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+    .app-section {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px;
+      padding: 24px; border-radius: 20px; background: var(--panel);
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 860px) { .app-section { grid-template-columns: 1fr; gap: 12px; } }
+
+    .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .app-icon {
+      width: 54px; height: 54px; border-radius: 14px; flex: none;
+      display: grid; place-items: center; color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .app-icon svg { width: 26px; height: 26px; }
+    .app-head h3 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.03em; }
+    .app-head span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    .app-desc { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .features { } }
+    .feature {
+      padding: 13px 14px; border-radius: 12px;
+      background: #0d0d0d; border: 1px solid var(--line);
+      transition: border-color .2s var(--ease), background .2s var(--ease);
+    }
+    .feature:hover { border-color: var(--green-line); background: #101010; }
+    .feature b { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; }
+    .feature b svg { width: 14px; height: 14px; color: var(--green); flex: none; }
+    .feature p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+
+    .dl-card {
+      display: flex; flex-direction: column; gap: 14px;
+      padding: 20px; border-radius: 16px;
+      background: linear-gradient(165deg, #161616, #0c0c0c 70%);
+      border: 1px solid var(--line);
+      transition: border-color .22s var(--ease), box-shadow .22s var(--ease);
+    }
+    .dl-card:hover { border-color: var(--green-line); box-shadow: 0 0 0 1px rgba(30, 215, 96, 0.18); }
+    .dl-card h4 { margin: 0; font-size: 15px; font-weight: 800; }
+    .dl-note { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .dl-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dl-meta span {
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); color: #cfcfcf;
+    }
+    .dl-stack { display: grid; gap: 9px; margin-top: auto; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+      border: 1px solid transparent;
+      transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);
+    }
+    .btn:hover { transform: scale(1.015); }
+    .btn:active { transform: scale(0.99); }
+    .btn small { font-size: 11.5px; font-weight: 600; opacity: 0.72; white-space: nowrap; }
+    .btn-primary { background: var(--green); color: #04120a; }
+    .btn-primary:hover { background: #3be477; }
+    .btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--text); }
+    .btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .rec-badge {
+      display: none; margin-left: 6px; padding: 2px 7px; border-radius: 999px;
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.22); color: #04120a;
+    }
+    .btn-ghost .rec-badge { background: var(--green-soft); color: #86efac; }
+
+    /* ---------- faq ---------- */
+    .faq-grid { display: grid; gap: 10px; }
+    details.faq {
+      border-radius: 14px; background: var(--panel); border: 1px solid var(--line);
+      padding: 16px 20px; transition: border-color .2s var(--ease), background .2s var(--ease);
+    }
+    details.faq:hover { background: var(--panel-2); }
+    details.faq[open] { border-color: var(--green-line); }
+    details.faq summary {
+      list-style: none; cursor: pointer; font-weight: 700; font-size: 14.5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary span { color: var(--green); font-size: 18px; line-height: 1; transition: transform .2s var(--ease); }
+    details.faq[open] summary span { transform: rotate(45deg); }
+    details.faq p { margin: 12px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+    details.faq ol { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: 13.5px; line-height: 1.65; display: grid; gap: 6px; }
+    details.faq ol li::marker { color: var(--green); font-weight: 700; }
+    details.faq p + p { margin-top: 8px; }
+    details.faq a { color: var(--green); text-decoration: none; border-bottom: 1px solid var(--green-line); }
+    details.faq a:hover { border-bottom-color: var(--green); }
+    details.faq code { background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+
+    footer {
+      margin-top: 64px; padding: 28px 20px 44px;
+      border-top: 1px solid var(--line);
+      color: var(--dim); font-size: 12.5px; text-align: center;
+    }
+    footer a { color: var(--muted); font-weight: 600; }
+    footer a:hover { color: var(--green); }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s var(--ease), transform .55s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 44px; }
+      .app-section { padding: 18px; }
+      .features { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .features { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+        </span>
+        <span>Nartya</span>
+      </a>
+      <nav class="nav-links" aria-label="Applications">
+        <a href="#spotifit">Spotifit</a>
+        <a href="#capcat">CapCat</a>
+        <a href="#nartya">Nartya</a>
+        <a href="#discocord">DiscoCord</a>
+        <a href="#faq">Aide</a>
+      </nav>
+      <a class="nav-cta" href="#apps">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <span class="badge"><span class="dot"></span><span id="detected-label">4 applications · Windows &amp; Android</span></span>
+      <h1>Tes apps.<br /><span>Un seul endroit.</span></h1>
+      <p>
+        <strong>Spotifit</strong>, <strong>CapCat</strong>, <strong>Nartya</strong> et <strong>DiscoCord</strong> :
+        quatre applications gratuites, en français, pour Windows et Android.
+        Téléchargement direct, sans compte et sans détour.
+      </p>
+      <div class="os-switch" role="group" aria-label="Choisir la plateforme">
+        <button type="button" class="os-btn" data-plat="windows">Windows</button>
+        <button type="button" class="os-btn" data-plat="android">Android</button>
+      </div>
+
+      <div class="app-grid" id="apps">
+        <a class="app-card reveal" href="#spotifit">
+          <span class="app-cover" style="background:linear-gradient(150deg,#1ed760,#0b6b31 78%)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span class="play-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+          </span>
+          <h3>Spotifit</h3>
+          <p>Musique, playlists et paroles.</p>
+          <div class="app-tags"><span class="tag tag-green">Windows</span><span class="tag tag-green">Android</span></div>
+        </a>
+
+        <a class="app-card reveal" href="#capcat">
+          <span class="app-cover" style="background:linear-gradient(150deg,#a855f7,#4c1d95 78%)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="3"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            <span class="play-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+          </span>
+          <h3>CapCat</h3>
+          <p>Montage vidéo local et export 4K.</p>
+          <div class="app-tags"><span class="tag tag-green">Windows</span><span class="tag">Android</span></div>
+        </a>
+
+        <a class="app-card reveal" href="#nartya">
+          <span class="app-cover" style="background:linear-gradient(150deg,#38bdf8,#1e40af 78%)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="play-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+          </span>
+          <h3>Nartya</h3>
+          <p>Discussion et serveurs, sur le bureau.</p>
+          <div class="app-tags"><span class="tag tag-green">Windows</span><span class="tag tag-green">Android</span></div>
+        </a>
+
+        <a class="app-card reveal" href="#discocord">
+          <span class="app-cover" style="background:linear-gradient(150deg,#f472b6,#7e22ce 78%)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            <span class="play-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+          </span>
+          <h3>DiscoCord</h3>
+          <p>Ton serveur, toujours à portée.</p>
+          <div class="app-tags"><span class="tag tag-green">Windows</span><span class="tag">Android</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SPOTIFIT -->
+    <section id="spotifit" class="block">
+      <div class="section-head reveal">
+        <span class="eyebrow">Musique · Windows &amp; Android</span>
+        <h2>Spotifit</h2>
+        <p>Le lecteur musique complet : recherche YouTube Music, playlists, titres aimés, paroles synchronisées et fiches locales. Interface entièrement en français.</p>
+      </div>
+
+      <div class="app-section reveal">
+        <div>
+          <div class="app-head">
+            <span class="app-icon" style="background:linear-gradient(150deg,#1ed760,#0b6b31)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </span>
+            <div>
+              <h3>Spotifit</h3>
+              <span id="spotifit-version-label">Version 2.4.1</span>
+            </div>
+          </div>
+          <p class="app-desc" id="spotifit-notes">
+            Spotifit Android 2.4.1 : mise a jour integree, bouton favoris, minuterie de lecture et corrections.
+          </p>
+          <div class="features">
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg>Recherche &amp; lecture</b>
+              <p>Titres, albums, artistes et playlists, avec préchargement du morceau suivant.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Minuterie &amp; favorites</b>
+              <p>Le bouton favoris suit chaque piste, et la lecture s'arrête à la fin du minuteur.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Paroles &amp; Wave</b>
+              <p>Paroles synchronisées et fond Wave personnalisable.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Mises à jour</b>
+              <p>Sur Android, l'application télécharge la nouvelle version et vérifie son empreinte, puis ouvre l'installeur.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <h4>Télécharger Spotifit</h4>
+            <p class="dl-note">La même application sur PC et sur téléphone.</p>
+          </div>
+          <div class="dl-meta"><span>Gratuit</span><span>Français</span><span>Auto-update</span></div>
+          <div class="dl-stack" id="spotifit-dl-stack">
+            <a class="btn btn-primary" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.3.0/Spotifit-Setup-2.3.0.exe">
+              <span>Windows x64 (EXE)<span class="rec-badge" data-rec="windows">Votre appareil</span></span>
+              <small id="spotifit-dl-version">v2.3.0 · ~152 Mo</small>
+            </a>
+            <a class="btn btn-ghost" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.4.1/Spotifit-Android-2.4.1.apk">
+              <span>Android (APK)<span class="rec-badge" data-rec="android">Votre appareil</span></span>
+              <small id="spotifit-android-version">v2.4.1 · ~6.6 Mo</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
