@@ -180,7 +180,7 @@
       padding: 24px; border-radius: 20px; background: var(--panel);
       border: 1px solid var(--line);
     }
-    @media (max-width: 860px) { .app-section { grid-template-columns: 1fr; gap: 12px; } }
+    @media (max-width: 860px) { .app-section { grid-template-columns: 1fr; } }
 
     .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
     .app-icon {
@@ -194,7 +194,7 @@
 
     .app-desc { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
     .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .features { } }
+    @media (max-width: 520px) { .features { grid-template-columns: 1fr; } }
     .feature {
       padding: 13px 14px; border-radius: 12px;
       background: #0d0d0d; border: 1px solid var(--line);
@@ -214,7 +214,7 @@
     }
     .dl-card:hover { border-color: var(--green-line); box-shadow: 0 0 0 1px rgba(30, 215, 96, 0.18); }
     .dl-card h4 { margin: 0; font-size: 15px; font-weight: 800; }
-    .dl-note { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .dl-card .dl-note { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
     .dl-meta { display: flex; flex-wrap: wrap; gap: 6px; }
     .dl-meta span {
       font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
@@ -263,7 +263,10 @@
     details.faq p + p { margin-top: 8px; }
     details.faq a { color: var(--green); text-decoration: none; border-bottom: 1px solid var(--green-line); }
     details.faq a:hover { border-bottom-color: var(--green); }
-    details.faq code { background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+    details.faq code {
+      background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 6px;
+      font-size: 12.5px;
+    }
 
     footer {
       margin-top: 64px; padding: 28px 20px 44px;
@@ -280,10 +283,6 @@
       .nav-links { display: none; }
       .hero { padding-top: 44px; }
       .app-section { padding: 18px; }
-      .features { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 520px) {
-      .features { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
@@ -319,7 +318,7 @@
   <main id="top" class="container">
     <section class="hero">
       <span class="badge"><span class="dot"></span><span id="detected-label">4 applications · Windows &amp; Android</span></span>
-      <h1>Tes apps.<br /><span>Un seul endroit.</span></h1>
+      <h1>Tes applis.<br /><span>Un seul endroit.</span></h1>
       <p>
         <strong>Spotifit</strong>, <strong>CapCat</strong>, <strong>Nartya</strong> et <strong>DiscoCord</strong> :
         quatre applications gratuites, en français, pour Windows et Android.
@@ -347,28 +346,28 @@
             <span class="play-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
           </span>
           <h3>CapCat</h3>
-          <p>Montage vidéo local et export 4K.</p>
-          <div class="app-tags"><span class="tag tag-green">Windows</span><span class="tag">Android</span></div>
+          <p>Montage vidéo 4K local.</p>
+          <div class="app-tags"><span class="tag">Windows</span><span class="tag">Android</span></div>
         </a>
 
         <a class="app-card reveal" href="#nartya">
-          <span class="app-cover" style="background:linear-gradient(150deg,#38bdf8,#1e40af 78%)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="app-cover" style="background:linear-gradient(150deg,#ff6b4a,#7f1d3a 78%)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="14" rx="2"/><polygon points="10 10 15 13 10 16 10 10"/><path d="M8 2h8"/></svg>
             <span class="play-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
           </span>
           <h3>Nartya</h3>
-          <p>Discussion et serveurs, sur le bureau.</p>
-          <div class="app-tags"><span class="tag tag-green">Windows</span><span class="tag tag-green">Android</span></div>
+          <p>Anime, Cast TV et clips.</p>
+          <div class="app-tags"><span class="tag">Windows</span><span class="tag">Android</span></div>
         </a>
 
         <a class="app-card reveal" href="#discocord">
-          <span class="app-cover" style="background:linear-gradient(150deg,#f472b6,#7e22ce 78%)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          <span class="app-cover" style="background:linear-gradient(150deg,#5865f2,#1e1b4b 78%)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/></svg>
             <span class="play-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
           </span>
           <h3>DiscoCord</h3>
-          <p>Ton serveur, toujours à portée.</p>
-          <div class="app-tags"><span class="tag tag-green">Windows</span><span class="tag">Android</span></div>
+          <p>Client Discord en français.</p>
+          <div class="app-tags"><span class="tag">Windows</span><span class="tag">Android</span></div>
         </a>
       </div>
     </section>
@@ -389,11 +388,11 @@
             </span>
             <div>
               <h3>Spotifit</h3>
-              <span id="spotifit-version-label">Version 2.4.1</span>
+              <span id="spotifit-version-label">Version 2.3.0</span>
             </div>
           </div>
           <p class="app-desc" id="spotifit-notes">
-            Spotifit Android 2.4.1 : mise a jour integree, bouton favoris, minuterie de lecture et corrections.
+            Recherche et lecture, vignettes au survol avec anneau vert et bouton Lecture, paroles synchronisées, halo de couleur tiré de la pochette. Sur Windows, l'application installe ses mises à jour elle-même.
           </p>
           <div class="features">
             <div class="feature">
@@ -401,8 +400,8 @@
               <p>Titres, albums, artistes et playlists, avec préchargement du morceau suivant.</p>
             </div>
             <div class="feature">
-              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Minuterie &amp; favorites</b>
-              <p>Le bouton favoris suit chaque piste, et la lecture s'arrête à la fin du minuteur.</p>
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Vignettes au survol</b>
+              <p>Halo lumineux, pochette qui s'incline et bouton Lecture sur chaque vignette.</p>
             </div>
             <div class="feature">
               <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Paroles &amp; Wave</b>
@@ -410,7 +409,7 @@
             </div>
             <div class="feature">
               <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Mises à jour</b>
-              <p>Sur Android, l'application télécharge la nouvelle version et vérifie son empreinte, puis ouvre l'installeur.</p>
+              <p>Windows se met à jour tout seul. Android s'installe depuis l'APK.</p>
             </div>
           </div>
         </div>
@@ -420,20 +419,356 @@
             <h4>Télécharger Spotifit</h4>
             <p class="dl-note">La même application sur PC et sur téléphone.</p>
           </div>
-          <div class="dl-meta"><span>Gratuit</span><span>Français</span><span>Auto-update</span></div>
+          <div class="dl-meta"><span>Gratuit</span><span>Français</span><span>Auto-update PC</span></div>
           <div class="dl-stack" id="spotifit-dl-stack">
             <a class="btn btn-primary" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.3.0/Spotifit-Setup-2.3.0.exe">
               <span>Windows x64 (EXE)<span class="rec-badge" data-rec="windows">Votre appareil</span></span>
               <small id="spotifit-dl-version">v2.3.0 · ~152 Mo</small>
             </a>
-            <a class="btn btn-ghost" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.4.1/Spotifit-Android-2.4.1.apk">
+            <a class="btn btn-ghost" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.2.0/Spotifit-Android-2.2.0.apk">
               <span>Android (APK)<span class="rec-badge" data-rec="android">Votre appareil</span></span>
-              <small id="spotifit-android-version">v2.4.1 · ~6.6 Mo</small>
+              <small id="spotifit-android-version">v2.2.0 · ~7 Mo</small>
             </a>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- CAPCAT -->
+    <section id="capcat" class="block">
+      <div class="section-head reveal">
+        <span class="eyebrow">Studio vidéo · Windows &amp; Android</span>
+        <h2>CapCat</h2>
+        <p>L'éditeur vidéo 100 % local, sans filigrane et sans abonnement. IA sur ta machine, plus de 100 effets et export 4K accéléré par le GPU.</p>
+      </div>
+
+      <div class="app-section reveal">
+        <div>
+          <div class="app-head">
+            <span class="app-icon" style="background:linear-gradient(150deg,#a855f7,#4c1d95)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="3"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            </span>
+            <div>
+              <h3>CapCat</h3>
+              <span>Version 0.2.18</span>
+            </div>
+          </div>
+          <p class="app-desc">
+            Monte tes vidéos sans envoyer un seul fichier sur Internet. Sous-titres automatiques, isolation vocale, détourage et synthèse vocale tournent directement sur ton ordinateur.
+          </p>
+          <div class="features">
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>IA 100 % locale</b>
+              <p>Sous-titres, voix isolée et détourage sans cloud.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 2 15 8.5 22 9.5 17 14.5 18 21.5 12 18 6 21.5 7 14.5 2 9.5 9 8.5 12 2"/></svg>100+ effets</b>
+              <p>Transitions, filtres cinéma, courbes de vitesse et keyframes.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>Export 4K 60 FPS</b>
+              <p>H.264, HEVC et AV1 avec encodage matériel.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Privé par conception</b>
+              <p>Aucun compte, aucune pub, aucun envoi de fichiers.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <h4>Télécharger CapCat</h4>
+            <p class="dl-note">Version portable sur Windows, application native sur Android.</p>
+          </div>
+          <div class="dl-meta"><span>Gratuit</span><span>Sans filigrane</span><span>27 langues</span></div>
+          <div class="dl-stack" id="capcat-dl-stack">
+            <a class="btn btn-primary" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.18/CapCat-Windows-x64.zip">
+              <span>Windows x64 (ZIP)<span class="rec-badge" data-rec="windows">Votre appareil</span></span>
+              <small>v0.2.18 · ~149 Mo</small>
+            </a>
+            <a class="btn btn-ghost" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/capcat-v0.2.18/CapCat-0.2.18-android.apk">
+              <span>Android (APK)<span class="rec-badge" data-rec="android">Votre appareil</span></span>
+              <small>v0.2.18 · ARM64</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARTYA -->
+    <section id="nartya" class="block">
+      <div class="section-head reveal">
+        <span class="eyebrow">Anime &amp; Cast TV · Windows &amp; Android</span>
+        <h2>Nartya</h2>
+        <p>Ton espace anime : lecteur cinéma, télécommande Cast TV, clips vidéo et audio, profil personnalisable et mises à jour automatiques.</p>
+      </div>
+
+      <div class="app-section reveal">
+        <div>
+          <div class="app-head">
+            <span class="app-icon" style="background:linear-gradient(150deg,#ff6b4a,#7f1d3a)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="2"/><polygon points="10 10 15 13 10 16 10 10"/><path d="M8 2h8"/></svg>
+            </span>
+            <div>
+              <h3>Nartya</h3>
+              <span>Version 1.13.28</span>
+            </div>
+          </div>
+          <p class="app-desc">
+            Regarde tes épisodes sur la TV et reprends la lecture sur ton écran à la seconde près. Le lecteur garde la position, saute l'intro et enchaîne les épisodes.
+          </p>
+          <div class="features">
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/></svg>Cast TV</b>
+              <p>Enchaînement automatique des épisodes et reprise instantanée.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Lecteur cinéma</b>
+              <p>Halo adaptatif, aperçu au survol et sous-titres réglables.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>9 parures</b>
+              <p>Sakura, Kitsune, Astral, Éclipse et plus, avec carte PNG.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Auto-update</b>
+              <p>L'application Android installe seule les nouvelles versions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <h4>Télécharger Nartya</h4>
+            <p class="dl-note">Application Windows et Android, avec Cast TV.</p>
+          </div>
+          <div class="dl-meta"><span>Auto-update</span><span>Cast TV</span><span>Hors ligne</span></div>
+          <div class="dl-stack" id="nartya-dl-stack">
+            <a class="btn btn-primary" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-1.13.28-android.apk">
+              <span>Android (APK)<span class="rec-badge" data-rec="android">Votre appareil</span></span>
+              <small>v1.13.28</small>
+            </a>
+            <a class="btn btn-ghost" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-Windows-x64.exe">
+              <span>Windows x64 (EXE)<span class="rec-badge" data-rec="windows">Votre appareil</span></span>
+              <small>v1.13.28</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCOCORD -->
+    <section id="discocord" class="block">
+      <div class="section-head reveal">
+        <span class="eyebrow">Client Discord · Windows &amp; Android</span>
+        <h2>DiscoCord</h2>
+        <p>Un client Discord autonome, entièrement en français : thèmes en un clic, dossiers personnalisés, messages programmés et synchronisation PC ↔ Mobile.</p>
+      </div>
+
+      <div class="app-section reveal">
+        <div>
+          <div class="app-head">
+            <span class="app-icon" style="background:linear-gradient(150deg,#5865f2,#1e1b4b)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/></svg>
+            </span>
+            <div>
+              <h3>DiscoCord</h3>
+              <span>Version 2.0.6</span>
+            </div>
+          </div>
+          <p class="app-desc">
+            Tous les réglages sont en français. Change de thème, range tes serveurs dans des dossiers avec images et halos, et retrouve tes réglages sur ton téléphone.
+          </p>
+          <div class="features">
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>Messages programmés</b>
+              <p>Envoi à une date précise ou répétition automatique.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 2 15 8.5 22 9.5 17 14.5 18 21.5 12 18 6 21.5 7 14.5 2 9.5 9 8.5 12 2"/></svg>Halos &amp; Mode Zen</b>
+              <p>Cinq ambiances et masquage des serveurs en un clic.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 17v5"/><path d="M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>Salons favoris</b>
+              <p>Épingle tes salons et MP dans une barre rapide.</p>
+            </div>
+            <div class="feature">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>Copie &amp; traduction</b>
+              <p>Copie le texte ou traduis un message en français.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <h4>Télécharger DiscoCord</h4>
+            <p class="dl-note">Mise à jour automatique sur Windows, synchro des réglages avec Android.</p>
+          </div>
+          <div class="dl-meta"><span>Auto-update</span><span>Thèmes</span><span>Synchro PC ↔ Mobile</span></div>
+          <div class="dl-stack" id="discocord-dl-stack">
+            <a class="btn btn-primary" data-os="windows" href="https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.6/DiscoCord-Windows-x64.zip">
+              <span>Windows x64 (ZIP)<span class="rec-badge" data-rec="windows">Votre appareil</span></span>
+              <small>v2.0.6</small>
+            </a>
+            <a class="btn btn-ghost" data-os="android" href="https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.5/DiscoCord-2.0.5-android.apk">
+              <span>Android (APK)<span class="rec-badge" data-rec="android">Votre appareil</span></span>
+              <small>v2.0.5</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="block">
+      <div class="section-head reveal">
+        <span class="eyebrow">Installation</span>
+        <h2>Questions fréquentes</h2>
+      </div>
+      <div class="faq-grid reveal">
+        <details class="faq" open>
+          <summary>Installer Nartya sur Windows <span>+</span></summary>
+          <ol>
+            <li>Télécharge <code>Nartya-Windows-x64.exe</code> avec le bouton de la section Nartya.</li>
+            <li>Lance le fichier. Si Windows affiche « Windows a protégé votre ordinateur », clique sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>. Les applications ne sont pas signées par un certificat payant.</li>
+            <li>L'installation se fait sans droit administrateur, dans <code>%LOCALAPPDATA%\Programs\Nartya</code>. L'application s'ouvre à la fin.</li>
+            <li>Pour désinstaller : Paramètres Windows, Applications, Nartya, Désinstaller. Ou lance <code>uninstall.exe</code> dans le dossier d'installation.</li>
+          </ol>
+          <p>Une nouvelle version s'installe par-dessus l'ancienne. Tes données ne bougent pas : elles sont dans <code>%APPDATA%\Nartya</code>.</p>
+        </details>
+        <details class="faq">
+          <summary>Installer Nartya sur Android <span>+</span></summary>
+          <ol>
+            <li>Télécharge le fichier <code>Nartya-1.13.28-android.apk</code>.</li>
+            <li>Ouvre le fichier depuis les notifications ou depuis l'application Fichiers.</li>
+            <li>Si Android le demande, autorise « Installer des applications inconnues » pour l'application qui ouvre le fichier (Chrome ou Fichiers), puis reviens en arrière et appuie sur Installer.</li>
+          </ol>
+          <p>Une fois installée, l'application télécharge elle-même les nouvelles versions.</p>
+        </details>
+        <details class="faq">
+          <summary>Installer Spotifit <span>+</span></summary>
+          <p>Télécharge <code>Spotifit-Setup-2.3.0.exe</code> et lance-le : c'est un installeur classique. Sur Windows, l'application installe ensuite ses mises à jour toute seule.</p>
+        </details>
+        <details class="faq">
+          <summary>Installer CapCat, DiscoCord ou Netiflix sur Windows <span>+</span></summary>
+          <p>Ces applications sont livrées en archive. Télécharge le fichier <code>.zip</code>, fais un clic droit dessus, puis <strong>Extraire tout…</strong>. Ouvre le dossier extrait et lance l'exécutable. Ne lance pas l'exécutable depuis l'intérieur du zip : il ne pourrait pas écrire ses fichiers. Garde ce dossier, c'est l'application elle-même.</p>
+        </details>
+        <details class="faq">
+          <summary>Et la version patchée de Nartya ? <span>+</span></summary>
+          <p>La version patchée est une version modifiée de Nartya, avec des correctifs et des améliorations internes. Elle est publiée dans le dépôt <a href="https://github.com/valtapp/Nartya-Patch" target="_blank" rel="noopener">Nartya-Patch</a>, pas sur cette page.</p>
+          <p>Elle s'installe de la même façon : lance son fichier <code>.exe</code> Windows et accepte l'avertissement de Windows. Elle s'installe au même endroit que la version normale et garde les mêmes données, dans <code>%APPDATA%\Nartya</code> : favoris, historique et session restent en place. N'installe pas les deux versions côte à côte : la dernière installée remplace l'autre.</p>
+        </details>
+        <details class="faq">
+          <summary>Les applications sont-elles gratuites ? <span>+</span></summary>
+          <p>Oui. Aucune application ne demande de compte payant. Les fichiers viennent directement des <a href="https://github.com/valtapp/nartya-updates/releases" target="_blank" rel="noopener">releases GitHub</a>.</p>
+        </details>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <p>Spotifit · CapCat · Nartya · DiscoCord — gratuit, via <a href="https://github.com/valtapp/nartya-updates/releases" target="_blank" rel="noopener">GitHub Releases</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      var PLATFORM_LABEL = {
+        windows: "Windows détecté · téléchargements directs",
+        android: "Android détecté · APK prêts à installer"
+      };
+
+      function detectPlatform() {
+        var ua = navigator.userAgent || "";
+        var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+        var mobile = Boolean(navigator.userAgentData && navigator.userAgentData.mobile);
+        var touchPhone =
+          navigator.maxTouchPoints > 1 &&
+          window.matchMedia &&
+          window.matchMedia("(pointer: coarse)").matches &&
+          !/Windows/i.test(ua);
+        if (/android|mobile/i.test(ua) || /android/i.test(plat) || mobile || touchPhone) return "android";
+        return "windows";
+      }
+
+      function applyPlatform(os) {
+        window.__nartyaOs = os;
+        var label = document.getElementById("detected-label");
+        if (label) label.textContent = PLATFORM_LABEL[os] || PLATFORM_LABEL.windows;
+
+        document.querySelectorAll(".os-btn").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.plat === os);
+        });
+
+        document.querySelectorAll(".dl-stack").forEach(function (stack) {
+          var links = Array.prototype.slice.call(stack.querySelectorAll("a[data-os]"));
+          links.sort(function (a, b) {
+            return a.dataset.os === os ? -1 : b.dataset.os === os ? 1 : 0;
+          });
+          links.forEach(function (a, index) {
+            stack.appendChild(a);
+            a.classList.toggle("btn-primary", index === 0);
+            a.classList.toggle("btn-ghost", index !== 0);
+          });
+        });
+
+        document.querySelectorAll("[data-rec]").forEach(function (badge) {
+          badge.style.display = badge.dataset.rec === os ? "inline-block" : "none";
+        });
+      }
+
+      applyPlatform(detectPlatform());
+      document.querySelectorAll(".os-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          applyPlatform(b.dataset.plat);
+        });
+      });
+
+      // Spotifit release feed: version, notes and links stay in one file
+      fetch("spotifit-release.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !data.version) return;
+          var version = "Version " + data.version;
+          var label = document.getElementById("spotifit-version-label");
+          if (label) label.textContent = version;
+          var notes = document.getElementById("spotifit-notes");
+          if (notes && data.notes) notes.textContent = data.notes;
+          var win = document.querySelector('#spotifit-dl-stack a[data-os="windows"]');
+          if (win && data.windowsUrl) win.href = data.windowsUrl;
+          var apk = document.querySelector('#spotifit-dl-stack a[data-os="android"]');
+          if (apk && data.androidUrl) apk.href = data.androidUrl;
+          var winVer = document.getElementById("spotifit-dl-version");
+          if (winVer) winVer.textContent = "v" + data.version + (data.sizeMb ? " · ~" + data.sizeMb + " Mo" : "");
+          var apkVer = document.getElementById("spotifit-android-version");
+          if (apkVer) apkVer.textContent = "v" + data.version + (data.androidSizeMb ? " · ~" + data.androidSizeMb + " Mo" : "");
+        })
+        .catch(function () {});
+
+      // pointer spotlight on cards
+      document.querySelectorAll(".app-card, .dl-card").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", e.clientX - r.left + "px");
+          card.style.setProperty("--my", e.clientY - r.top + "px");
+        });
+      });
+
+      // scroll reveal
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        document.querySelectorAll(".reveal").forEach(function (el) { observer.observe(el); });
+      } else {
+        document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
+      }
+    })();
+  </script>
 </body>
 </html>
