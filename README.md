@@ -89,13 +89,14 @@ manquent :
 - `verifiedAt` : date (`AAAA-MM-JJ`) de la dernière comparaison entre le fichier publié et son
   empreinte. Elle s'affiche en « Vérifié le … ».
 
-## Branche `site-v2`
+## Ancienne page d'accueil
 
-La refonte du site est sur la branche `site-v2`. Elle n'est pas publiée : GitHub Pages sert
-`main` jusqu'à validation.
+L'ancienne page est gardée dans `archive/index-avant-refonte-2026-12.html`, pour référence
+seulement. Le site ne la sert pas. Le workflow `restore-index.yml` a été supprimé : il
+remettait cette ancienne page à la place de la nouvelle.
 
 ## Site
 
-- Branche publiée : `main`, à la racine du dépôt. Refonte en attente sur `site-v2`.
+- Branche publiée : `main`, à la racine du dépôt.
 - Page d'accueil : `index.html`, sans dépendance ni build.
 - Adresse : https://valtapp.github.io/nartya-updates/
