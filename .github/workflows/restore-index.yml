@@ -1,0 +1,27 @@
+name: Restore site index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Restore index.html from a past commit
+        run: |
+          set -euo pipefail
+          git config user.name "valtapp"
+          git config user.email "valtdev2@gmail.com"
+          git checkout a8dbebf7fc -- index.html
+          wc -c index.html
+          grep -c "spotifit-release.json" index.html
+          git add index.html
+          if git diff --cached --quiet; then echo "rien a committer"; else git commit -m "fix(site): restaure la page complete du site"; git push origin HEAD:main; fi
