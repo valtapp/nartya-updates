@@ -48,12 +48,17 @@ Les fichiers `.exe`, `.zip` et `.apk` ne sont pas dans ce dépôt. Ils sont atta
 [releases GitHub](https://github.com/valtapp/nartya-updates/releases) et la page pointe dessus.
 
 ```
-index.html              la page du site : présentation, boutons de téléchargement, FAQ
+index.html              la page d'accueil : fiches, boutons de téléchargement, vérification, FAQ
+securite.html           la page sécurité : qui publie, d'où viennent les fichiers, que faire
+assets/site.css         le style (thème noir et vert, sans dépendance)
+assets/site.js          la logique : lecture des JSON, fiches, copie du sha256, progression
 android-release.json    dernier APK Nartya (version, URL, taille, sha256)
 spotifit-release.json   dernier installateur Spotifit (version, URL, notes)
 capcat-release.json     dernier build CapCat
 discocord-release.json  dernier build DiscoCord
 ```
+
+Le site n'a aucune étape de build : GitHub Pages sert ces fichiers tels quels.
 
 Les applications lisent leur fichier `*-release.json` pour savoir si une nouvelle version
 existe.
@@ -66,11 +71,31 @@ existe.
    `DiscoCord-Windows-x64.zip`.
 3. Mets à jour le fichier `*-release.json` de l'application : `version`, `latest`,
    `downloadUrl`, `sizeMb` et `sha256`.
-4. Mets à jour les liens et les numéros de version dans `index.html`.
+4. Mets à jour le fichier `*-release.json` de l'application. Les fiches du site se remplissent
+   toutes seules à partir de ces fichiers : rien à changer dans `index.html`.
 5. Pousse sur `main`. GitHub Pages republie le site en une à deux minutes.
+
+### Champs optionnels (le site les lit, les applications les ignorent)
+
+Les champs anciens restent valables. Ces champs sont en plus, et le site fonctionne quand ils
+manquent :
+
+- `androidVersion`, `androidSize` (octets), `androidSha256` : version, taille et empreinte de l'APK
+  quand elles diffèrent de `version`, `size` et `sha256`.
+- `windowsUrl`, `windowsVersion`, `windowsSize` (octets), `windowsSha256` : fichier Windows.
+- `androidSignerSha256` : empreinte SHA-256 du certificat qui signe l'APK. Elle s'affiche sous le
+  fichier Android.
+- `minAndroid` : version d'Android minimale, par exemple `"7.0"`.
+- `verifiedAt` : date (`AAAA-MM-JJ`) de la dernière comparaison entre le fichier publié et son
+  empreinte. Elle s'affiche en « Vérifié le … ».
+
+## Branche `site-v2`
+
+La refonte du site est sur la branche `site-v2`. Elle n'est pas publiée : GitHub Pages sert
+`main` jusqu'à validation.
 
 ## Site
 
-- Branche publiée : `main`, à la racine du dépôt.
+- Branche publiée : `main`, à la racine du dépôt. Refonte en attente sur `site-v2`.
 - Page d'accueil : `index.html`, sans dépendance ni build.
 - Adresse : https://valtapp.github.io/nartya-updates/
