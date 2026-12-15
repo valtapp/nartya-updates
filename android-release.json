@@ -1,19 +1,24 @@
 {
   "schemaVersion": 1,
   "platform": "android",
-  "latest": "1.13.28",
+  "latest": "1.14.0",
   "minSupported": "0.0.0",
   "message": null,
-  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-1.13.28-android.apk",
-  "sha256": "b3f96587d205125947ca5de54e41f7898429e27d9688569d078b3549196bb451",
-  "size": 45177994,
-  "releasedAt": "2026-12-12T08:51:43.979Z",
-  "changelog": [],
-  "androidSignerSha256": "97:68:F3:AC:91:A6:4C:0E:8C:05:43:1B:C2:CA:78:A8:30:D1:20:DE:03:95:7B:44:05:8E:7B:6F:F7:4B:57:59",
+  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.14.0/Nartya-1.14.0-android.apk",
+  "sha256": "dafae4cc17a9cc82d9a316837ceab1d664ebc9b66df79db510d3e489e3c5eb7f",
+  "size": 31060724,
+  "releasedAt": "2026-12-15T20:26:00.000Z",
+  "changelog": [
+    "Vérification automatique de la nouvelle version à chaque lancement de l'application.",
+    "Notification et bandeau « Mise à jour disponible » avec bouton Installer.",
+    "Téléchargement dans l'application, contrôle de la taille et du SHA-256, puis installation depuis Nartya.",
+    "Nouvelle clé de signature : désinstalle l'ancienne Nartya une fois avant d'installer cette version."
+  ],
+  "androidSignerSha256": "DF:0A:08:1E:D5:F3:87:D2:A8:71:69:58:88:15:3D:A4:C4:06:BC:6E:E4:1A:AC:C7:6D:95:D3:88:A1:0D:09:EA",
   "minAndroid": "7.0",
   "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-Windows-x64.exe",
   "windowsVersion": "1.13.28",
   "windowsSize": 54619259,
   "windowsSha256": "cf93f05f9bd44956190e94de6c61e43ca78865d8b99889fdefc799e023ba87a0",
-  "verifiedAt": "2026-12-14"
+  "verifiedAt": "2026-12-15"
 }
