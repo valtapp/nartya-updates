@@ -1,24 +1,26 @@
 {
   "schemaVersion": 1,
   "platform": "android",
-  "latest": "1.14.3",
+  "latest": "1.15.0",
   "minSupported": "0.0.0",
   "message": null,
-  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.14.3/Nartya-1.14.3-android.apk",
-  "sha256": "7de97a8b7348152e7850a17c43d4da2b91561ea5893c34f1db7d838722d3a29a",
-  "size": 33792993,
-  "releasedAt": "2026-12-15T21:39:36.000Z",
+  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.15.0/Nartya-1.15.0-android.apk",
+  "sha256": "1e3f2638741b26cefc972d4acb76b5d702e852efa534fadabbdc3514b3dea4bf",
+  "size": 33786452,
+  "releasedAt": "2026-12-15T22:08:09.000Z",
   "changelog": [
-    "Build release sans R8 ni renommage des ressources : l'APK garde ses vrais fichiers (res/xml/...), comme les builds debug qui s'installent sur le téléphone.",
-    "Signature v1 + v2 + v3 avec la clé DF:0A:08:1E:...:09:EA.",
-    "versionCode 12854.",
-    "Connexion Google via Supabase : le bouton « Continuer avec Google » remplace le formulaire e-mail et le bouton Discord."
+    "Connexion Google obligatoire à l'ouverture : l'application affiche uniquement l'écran de connexion tant qu'aucun compte Google n'est connecté.",
+    "Le compte Google (Supabase) porte le profil : nom et photo viennent de Google et se modifient dans Paramètres → Compte.",
+    "Favoris, listes, historique, progression de lecture et scans sont enregistrés sur ce compte et retrouvés sur tous les appareils connectés avec le même compte Google.",
+    "Le code de liaison à 8 caractères reste disponible pour relier un autre appareil.",
+    "Build release sans R8 ni renommage des ressources, comme la 1.14.3.",
+    "versionCode 12855."
   ],
   "androidSignerSha256": "DF:0A:08:1E:D5:F3:87:D2:A8:71:69:58:88:15:3D:A4:C4:06:BC:6E:E4:1A:AC:C7:6D:95:D3:88:A1:0D:09:EA",
   "minAndroid": "7.0",
   "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.13.28/Nartya-Windows-x64.exe",
   "windowsVersion": "1.13.28",
   "windowsSize": 54619259,
-  "windowsSha256": "cf93f05f9bd44956190e94de6c61e43ca78865d8b99889fdefc799e023ba87a0",
+  "windowsSha256": "cf93f05f9bd44956190e94de6c61e43ca7865d8b99889fdefc799e023ba87a0",
   "verifiedAt": "2026-12-15"
 }
