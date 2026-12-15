@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "platform": "android",
-  "latest": "1.14.1",
+  "latest": "1.14.2",
   "minSupported": "0.0.0",
   "message": null,
-  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.14.1/Nartya-1.14.1-android.apk",
-  "sha256": "293f37e78b85dafe7b8bd25b8e943422153bd2256a65d0128072168da420e162",
-  "size": 31054591,
-  "releasedAt": "2026-12-15T20:46:30.000Z",
+  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.14.2/Nartya-1.14.2-android.apk",
+  "sha256": "1f9c0ba986db34c7444d5c5042089f28e6c5bb760dd5730fff9ca756ea58dc92",
+  "size": 31110787,
+  "releasedAt": "2026-12-15T21:19:34.000Z",
   "changelog": [
+    "Corrige la signature de l'APK : ajout des schémas v1 et v3 en plus de v2, comme Spotifit, pour l'installation sur Android récents (Xiaomi/HyperOS).",
+    "versionCode 12853 : s'installe par-dessus 1.14.0 et 1.14.1.",
     "Connexion Google via Supabase : le bouton « Continuer avec Google » remplace le formulaire e-mail et le bouton Discord.",
-    "L'application s'ouvre toujours sans compte, sans écran de connexion obligatoire.",
-    "Bouton de connexion Google dans Paramètres → Compte et sur les pages qui demandent un compte.",
-    "Nartya ne voit ni ne stocke aucun mot de passe : la connexion est gérée par Google et Supabase."
+    "L'application s'ouvre toujours sans compte, sans écran de connexion obligatoire."
   ],
   "androidSignerSha256": "DF:0A:08:1E:D5:F3:87:D2:A8:71:69:58:88:15:3D:A4:C4:06:BC:6E:E4:1A:AC:C7:6D:95:D3:88:A1:0D:09:EA",
   "minAndroid": "7.0",
