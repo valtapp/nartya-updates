@@ -1,10 +1,10 @@
 {
-  "version": "2.4.6",
-  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.3.0/Spotifit-Setup-2.3.0.exe",
-  "sizeMb": 152,
+  "version": "2.5.3",
+  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.5.3/Spotifit-Setup-2.5.3.exe",
+  "sizeMb": 159,
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
-  "releasedAt": "2026-12-15T11:30:13.000Z",
-  "notes": "Spotifit 2.5.3 : favori enregistré, minuteur de veille, bouton retour, mises à jour Android et playlists en mode local corrigés.",
+  "releasedAt": "2026-12-15T13:25:45.000Z",
+  "notes": "Spotifit 2.5.3 ordinateur : minuteur de veille, bouton retour, mises à jour, connexion Google et playlists en mode local corrigés.",
   "androidVersion": "2.5.3",
   "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.5.3/spotifit-android.apk",
   "androidSizeMb": 7.0,
@@ -12,8 +12,8 @@
   "androidSize": 6952936,
   "androidSignerSha256": "74:EA:0D:3F:A6:01:A9:13:37:5B:50:8E:08:8A:1A:7C:4B:A4:2F:52:D2:58:1D:D2:46:1F:D9:A8:DD:1E:00:C2",
   "minAndroid": "6.0",
-  "windowsVersion": "2.3.0",
-  "windowsSize": 159041986,
-  "windowsSha256": "120ad423a4cebb9d52d3d0f4e46a45c3a49bb9da6b64f12e7d32db5c37c436d8",
-  "verifiedAt": "2026-12-14"
+  "windowsVersion": "2.5.3",
+  "windowsSize": 159022769,
+  "windowsSha256": "6987d28e26f323fe34655c6bd3e59c68cc38643880d1adade491a82572f4ba34",
+  "verifiedAt": "2026-12-15"
 }
