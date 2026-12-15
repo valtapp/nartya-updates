@@ -1,10 +1,10 @@
 {
-  "version": "2.5.3",
-  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.5.3/Spotifit-Setup-2.5.3.exe",
+  "version": "2.5.5",
+  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.5.5/Spotifit-Setup-2.5.5.exe",
   "sizeMb": 159,
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
-  "releasedAt": "2026-12-15T19:31:24.000Z",
-  "notes": "Spotifit 2.5.5 Android : carte média dans les notifications et sur l'écran verrouillé (pochette, titre, artiste, lecture/pause, précédent, suivant), pilotée par la même lecture que l'application.",
+  "releasedAt": "2026-12-15T19:59:20.000Z",
+  "notes": "Connexion Google réparée sur ordinateur : retour par serveur local 127.0.0.1 (http://127.0.0.1:<port>/callback) et schéma spotifit:// enregistré.",
   "androidVersion": "2.5.5",
   "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.5.5/spotifit-android.apk",
   "androidSizeMb": 7.0,
@@ -12,8 +12,8 @@
   "androidSize": 6962114,
   "androidSignerSha256": "74:EA:0D:3F:A6:01:A9:13:37:5B:50:8E:08:8A:1A:7C:4B:A4:2F:52:D2:58:1D:D2:46:1F:D9:A8:DD:1E:00:C2",
   "minAndroid": "6.0",
-  "windowsVersion": "2.5.3",
-  "windowsSize": 159022769,
-  "windowsSha256": "6987d28e26f323fe34655c6bd3e59c68cc38643880d1adade491a82572f4ba34",
+  "windowsVersion": "2.5.5",
+  "windowsSize": 159024788,
+  "windowsSha256": "e231a48bcf9f5df48c7d5433c08764f77663dcf4c91d23479116a80f89fc44e3",
   "verifiedAt": "2026-12-15"
 }
