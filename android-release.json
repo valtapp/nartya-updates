@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "platform": "android",
-  "latest": "1.15.0",
+  "latest": "1.15.1",
   "minSupported": "0.0.0",
   "message": null,
   "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.15.1/Nartya-1.15.1-android.apk",
