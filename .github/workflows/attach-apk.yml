@@ -28,7 +28,7 @@ jobs:
       - name: Download the APK
         run: |
           set -euo pipefail
-          curl -fsSL "${{ inputs.url }}" -o "${{ inputs.file_name }}"
+          curl -fsSL -A "Mozilla/5.0" -e "${{ inputs.url }}" "${{ inputs.url }}" -o "${{ inputs.file_name }}"
           ls -l "${{ inputs.file_name }}"
           echo "${{ inputs.sha256 }}  ${{ inputs.file_name }}" | sha256sum -c -
 
