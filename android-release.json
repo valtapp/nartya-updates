@@ -1,18 +1,19 @@
 {
   "schemaVersion": 1,
   "platform": "android",
-  "latest": "1.15.2",
+  "latest": "1.15.3",
   "minSupported": "0.0.0",
   "message": null,
-  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.15.2/Nartya-1.15.2-android.apk",
-  "sha256": "07073a6d161b08ca3c4fb52f08d2fec8d901dbaf8a909bd472f099dcc89e33e6",
-  "size": 43700832,
-  "releasedAt": "2026-12-15T22:33:32.000Z",
+  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.15.3/Nartya-1.15.3-android.apk",
+  "sha256": "6aa6988901a36e31351887e9aa360806b6c7e3fd6808f02aa38ba0d5b2d44bde",
+  "size": 43702386,
+  "releasedAt": "2026-12-16T11:41:30.000Z",
   "changelog": [
-    "Correction de la lecture des animés : l'APK inclut de nouveau le cœur Rust natif (libnartya_android.so) pour arm64-v8a et armeabi-v7a. Sans lui depuis la 1.14.0, toutes les sources affichaient « Moteur de lecture indisponible, réinstalle l'application ».",
-    "La connexion Google et la bibliothèque du compte partagé restent inchangées.",
-    "Build release sans R8 ni renommage des ressources, même clé de signature que la 1.15.1.",
-    "versionCode 12857."
+    "Paramètres → Synchronisation : état clair (dernière synchro, compteurs favoris / listes / historique / progression), bouton « Synchroniser maintenant » et pause de la synchronisation automatique.",
+    "Les favoris, les listes à regarder ou à lire, l'historique et la progression de lecture restent enregistrés dans Supabase sur le compte Google et se retrouvent à l'identique sur un autre téléphone.",
+    "Le témoin de file indique les écritures en attente ; elles partent automatiquement au retour du réseau ou avec le bouton de synchronisation.",
+    "Build release sans R8 ni renommage des ressources, cœur Rust natif inclus (arm64-v8a et armeabi-v7a), même clé de signature que la 1.15.2.",
+    "versionCode 12858."
   ],
   "androidSignerSha256": "DF:0A:08:1E:D5:F3:87:D2:A8:71:69:58:88:15:3D:A4:C4:06:BC:6E:E4:1A:AC:C7:6D:95:D3:88:A1:0D:09:EA",
   "minAndroid": "7.0",
@@ -20,5 +21,5 @@
   "windowsVersion": "1.13.28",
   "windowsSize": 54619259,
   "windowsSha256": "cf93f05f9bd44956190e94de6c61e43ca7865d8b99889fdefc799e023ba87a0",
-  "verifiedAt": "2026-12-15"
+  "verifiedAt": "2026-12-16"
 }
