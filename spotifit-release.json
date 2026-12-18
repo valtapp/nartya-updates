@@ -1,10 +1,10 @@
 {
-  "version": "2.5.7",
-  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.5.7/Spotifit-Setup-2.5.7.exe",
+  "version": "2.5.8",
+  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-v2.5.8/Spotifit-Setup-2.5.8.exe",
   "sizeMb": 159,
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
-  "releasedAt": "2026-12-18T05:40:54.000Z",
-  "notes": "Spotifit Android 2.5.8.",
+  "releasedAt": "2026-12-18T05:43:55.000Z",
+  "notes": "Spotifit 2.5.8.",
   "androidVersion": "2.5.8",
   "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/spotifit-android-v2.5.8/spotifit-android.apk",
   "androidSizeMb": 7.0,
@@ -12,8 +12,8 @@
   "androidSize": 6971239,
   "androidSignerSha256": "74:EA:0D:3F:A6:01:A9:13:37:5B:50:8E:08:8A:1A:7C:4B:A4:2F:52:D2:58:1D:D2:46:1F:D9:A8:DD:1E:00:C2",
   "minAndroid": "6.0",
-  "windowsVersion": "2.5.7",
-  "windowsSize": 159027095,
-  "windowsSha256": "6c78a4f9332846039758e9928fefad7e95c2110ad203c9c8506db0ba25e727b0",
-  "verifiedAt": "2026-12-16"
+  "windowsVersion": "2.5.8",
+  "windowsSize": 159029556,
+  "windowsSha256": "7845143bde71f83f22321b18d0fecd3501e4b599acd4d214b85afa77055dc8b7",
+  "verifiedAt": "2026-12-18"
 }
