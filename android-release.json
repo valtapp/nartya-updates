@@ -1,19 +1,18 @@
 {
   "schemaVersion": 1,
   "platform": "android",
-  "latest": "1.15.3",
+  "latest": "1.15.4",
   "minSupported": "0.0.0",
   "message": null,
-  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.15.3/Nartya-1.15.3-android.apk",
-  "sha256": "6aa6988901a36e31351887e9aa360806b6c7e3fd6808f02aa38ba0d5b2d44bde",
-  "size": 43702386,
-  "releasedAt": "2026-12-16T11:41:30.000Z",
+  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.15.4/Nartya-1.15.4-android.apk",
+  "sha256": "6c9b5a0a7266a9968912d047fde3c7c6af1f7a4ad3fdcfe797a06bd7eb8b15d5",
+  "size": 43702670,
+  "releasedAt": "2026-12-18T16:55:23.000Z",
   "changelog": [
-    "Paramètres → Synchronisation : état clair (dernière synchro, compteurs favoris / listes / historique / progression), bouton « Synchroniser maintenant » et pause de la synchronisation automatique.",
-    "Les favoris, les listes à regarder ou à lire, l'historique et la progression de lecture restent enregistrés dans Supabase sur le compte Google et se retrouvent à l'identique sur un autre téléphone.",
-    "Le témoin de file indique les écritures en attente ; elles partent automatiquement au retour du réseau ou avec le bouton de synchronisation.",
-    "Build release sans R8 ni renommage des ressources, cœur Rust natif inclus (arm64-v8a et armeabi-v7a), même clé de signature que la 1.15.2.",
-    "versionCode 12858."
+    "Correctif du crash de l'écran de commentaires (StackOverflowError dans la direction de mise en page) : la WebView est forcée en gauche-à-droite et le remplissage automatique natif est désactivé, pour que le clavier n'entraîne plus de parcours récursif des vues.",
+    "Le manifeste Android passe sans support RTL et la fenêtre se redimensionne pour le clavier ; le champ de commentaire n'active plus le remplissage automatique.",
+    "Build release sans R8 ni renommage des ressources, cœur Rust natif inclus (arm64-v8a et armeabi-v7a), même clé de signature que la 1.15.3.",
+    "versionCode 12859."
   ],
   "androidSignerSha256": "DF:0A:08:1E:D5:F3:87:D2:A8:71:69:58:88:15:3D:A4:C4:06:BC:6E:E4:1A:AC:C7:6D:95:D3:88:A1:0D:09:EA",
   "minAndroid": "7.0",
@@ -21,5 +20,5 @@
   "windowsVersion": "1.13.28",
   "windowsSize": 54619259,
   "windowsSha256": "cf93f05f9bd44956190e94de6c61e43ca7865d8b99889fdefc799e023ba87a0",
-  "verifiedAt": "2026-12-16"
+  "verifiedAt": "2026-12-18"
 }
