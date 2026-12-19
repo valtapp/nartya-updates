@@ -1,0 +1,52 @@
+name: Attach file to release
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Direct URL of the file
+        required: true
+      tag:
+        description: Release tag
+        required: true
+      file_name:
+        description: Asset file name
+        required: true
+      sha256:
+        description: Expected sha256 of the file
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the file
+        env:
+          FILE_URL: ${{ inputs.url }}
+          FILE_NAME: ${{ inputs.file_name }}
+          FILE_SHA256: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          curl -fsSL -X POST -A "Mozilla/5.0" "$FILE_URL" -o "$FILE_NAME"
+          ls -l "$FILE_NAME"
+          echo "$FILE_SHA256  $FILE_NAME" | sha256sum -c -
+
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          FILE_NAME: ${{ inputs.file_name }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" "$FILE_NAME" --clobber --repo "$GITHUB_REPOSITORY"
+
+      - name: Check the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets
