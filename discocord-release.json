@@ -1,16 +1,17 @@
 {
-  "version": "2.0.6",
-  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.6/DiscoCord-Windows-x64.zip",
+  "version": "2.0.7",
+  "windowsVersion": "2.0.7",
+  "windowsUrl": "https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.7/DiscoCord-Windows-x64.zip",
   "androidUrl": "https://github.com/valtapp/nartya-updates/releases/download/discocord-v2.0.5/DiscoCord-2.0.5-android.apk",
-  "androidVersion": "2.0.5",
+  "androidVersion": "2.0.4",
   "androidSha256": "752a44213e39645e9f0bc634aba26832f041316bab005e24daa4cbba6b0798ef",
   "androidSize": 254608739,
   "androidSignerSha256": "33:1B:F6:7E:6A:F9:34:19:3A:E9:7C:22:7E:E7:FD:B3:76:56:D0:AE:FF:90:EA:FB:F8:4C:65:7B:03:95:63:88",
   "minAndroid": "9",
-  "windowsSha256": "83bb8d9e81ce16b97545137c95d92f809200abb020cf7e22235e1d400d91ec88",
-  "windowsSize": 154347727,
   "websiteUrl": "https://valtapp.github.io/nartya-updates/",
-  "releasedAt": "2026-12-13T12:00:00.000Z",
-  "notes": "Mise à jour corrigée : téléchargement et installation directement dans DiscoCord, demande d'autorisation Windows si le dossier demande des droits, et messages d'erreur clairs.",
-  "verifiedAt": "2026-12-14"
+  "releasedAt": "2026-12-19T09:31:00.000Z",
+  "verifiedAt": "2026-12-19",
+  "notes": "Correctifs de mise à jour : version Android lue au bon endroit (fin de la boucle), vérification de la taille et de l'empreinte SHA-256 des fichiers, délai maximal de téléchargement, redémarrage fiable et messages d'erreur clairs.",
+  "windowsSha256": "b38c3ae90cdd05df18b22def49e2985328580cc6607b1fc358ddb0ef0576d2e6",
+  "windowsSize": 154028112
 }
