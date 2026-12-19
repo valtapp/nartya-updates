@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "platform": "android",
-  "latest": "1.15.4",
+  "latest": "1.15.5",
   "minSupported": "0.0.0",
   "message": null,
-  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.15.4/Nartya-1.15.4-android.apk",
-  "sha256": "6c9b5a0a7266a9968912d047fde3c7c6af1f7a4ad3fdcfe797a06bd7eb8b15d5",
-  "size": 43702670,
-  "releasedAt": "2026-12-18T16:55:23.000Z",
+  "downloadUrl": "https://github.com/valtapp/nartya-updates/releases/download/v1.15.5/Nartya-1.15.5-android.apk",
+  "sha256": "aab1080daf09fae96b04424e1ae7fd3baa04fa77cac2268954ef23b125249229",
+  "size": 43702649,
+  "releasedAt": "2026-12-19T08:56:18.000Z",
   "changelog": [
-    "Correctif du crash de l'écran de commentaires (StackOverflowError dans la direction de mise en page) : la WebView est forcée en gauche-à-droite et le remplissage automatique natif est désactivé, pour que le clavier n'entraîne plus de parcours récursif des vues.",
-    "Le manifeste Android passe sans support RTL et la fenêtre se redimensionne pour le clavier ; le champ de commentaire n'active plus le remplissage automatique.",
-    "Build release sans R8 ni renommage des ressources, cœur Rust natif inclus (arm64-v8a et armeabi-v7a), même clé de signature que la 1.15.3.",
-    "versionCode 12859."
+    "Correctif du crash de l'écran de commentaires (StackOverflowError dans ViewGroup.resetResolvedLayoutDirection) : sur Android 17, la WebView ne demande plus le menu flottant d'action de Chromium (bouton Coller / sélection), qui est la barre flottante distante du framework créée au focus d'un champ ; la popup native n'est plus ajoutée à la hiérarchie de vues, la saisie et le clavier restent normaux. Avant Android 17, le menu de sélection reste actif.",
+    "En cas de crash, la trace complète est écrite dans Android/data/com.nartya.app/files/crash-last.txt et copiée dans le presse-papier.",
+    "Build release sans R8 ni renommage des ressources, cœur Rust natif inclus (arm64-v8a et armeabi-v7a), même clé de signature que la 1.15.4.",
+    "versionCode 12860."
   ],
   "androidSignerSha256": "DF:0A:08:1E:D5:F3:87:D2:A8:71:69:58:88:15:3D:A4:C4:06:BC:6E:E4:1A:AC:C7:6D:95:D3:88:A1:0D:09:EA",
   "minAndroid": "7.0",
@@ -20,5 +20,5 @@
   "windowsVersion": "1.13.28",
   "windowsSize": 54619259,
   "windowsSha256": "cf93f05f9bd44956190e94de6c61e43ca7865d8b99889fdefc799e023ba87a0",
-  "verifiedAt": "2026-12-18"
+  "verifiedAt": "2026-12-19"
 }
